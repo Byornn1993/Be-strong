@@ -39,7 +39,7 @@ export function UpdatePrompt() {
   if ((!needRefresh && !offlineReady) || (openSheets > 0 && !busy)) return null;
   return (
     <div className="fixed inset-x-3 top-3 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-xl" style={{ marginTop: 'var(--safe-top)' }} role="status">
-      <p className="flex-1 text-sm">{needRefresh ? (busy ? 'Nieuwe versie laden…' : 'Er is een nieuwe versie van Athanor.') : 'Be Strong werkt nu ook offline.'}</p>
+      <p className="flex-1 text-sm">{needRefresh ? (busy ? 'Nieuwe versie laden…' : 'Er is een nieuwe versie van Athanor.') : 'Athanor werkt nu ook offline.'}</p>
       {needRefresh ? (
         <Button size="sm" variant="primary" loading={busy} onClick={reload}>
           Herladen
