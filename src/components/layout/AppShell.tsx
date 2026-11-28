@@ -86,7 +86,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
         <div className="mb-7 flex items-center gap-3 px-1">
           <Logo size={38} />
           <div>
-            <p className="font-bold leading-tight tracking-tight">Be Strong</p>
+            <p className="font-bold leading-tight tracking-tight">Athanor</p>
             <p className="text-[11.5px] text-muted">Stronger than yesterday.</p>
           </div>
         </div>

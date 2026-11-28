@@ -32,8 +32,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Be Strong',
-        short_name: 'Be Strong',
+        name: 'Athanor',
+        short_name: 'Athanor',
         description: 'Stronger than yesterday.',
         lang: 'nl-BE',
         theme_color: '#101418',

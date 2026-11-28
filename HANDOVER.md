@@ -1,5 +1,7 @@
 # HANDOVER: Be Strong
 
+> **Naam vanaf 28/11/2026: Athanor** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Be Strong.
+
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
 - **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Be strong`
