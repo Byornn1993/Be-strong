@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { nextTheme, setTheme, THEME_LABEL, useTheme } from '@/lib/theme';
 
 /** Themaknop: automatisch → licht → donker. Toont de huidige stand en een korte melding bij elke wissel. */
@@ -41,5 +41,23 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
           document.body,
         )}
     </>
+  );
+}
+
+/** Themaknop rechtsboven (Design-standaard 28/11): één tik = licht ↔ donker. Zon in donker, maan in licht. */
+export function ThemeIconButton({ className = '' }: { className?: string }) {
+  const theme = useTheme();
+  const light = theme === 'light' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches);
+  const label = light ? 'Donker thema' : 'Licht thema';
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(light ? 'dark' : 'light')}
+      aria-label={label}
+      title={label}
+      className={`theme-icon tap flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-card-line bg-card text-text transition-colors duration-150 hover:border-accent/50 hover:text-accent ${className}`}
+    >
+      {light ? <Moon size={20} strokeWidth={2} /> : <Sun size={20} strokeWidth={2} />}
+    </button>
   );
 }

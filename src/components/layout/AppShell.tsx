@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Dumbbell, History, Plus, Ruler, Settings, User } from 'lucide-react';
 import { Logo } from '@/components/Logo';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { ErrorBoundary, Spinner } from '@/components/ui/States';
 import { ActiveWorkoutBar } from './ActiveWorkoutBar';
 import { SyncIndicator, useSyncLabel } from './SyncIndicator';
@@ -97,7 +96,6 @@ export function AppShell({ children }: { children?: ReactNode }) {
         </nav>
         <div className="mt-auto flex flex-col gap-1">
           <SyncIndicator />
-          <ThemeToggle />
           <SideItem to="/settings" label="Instellingen" icon={Settings} />
         </div>
       </aside>

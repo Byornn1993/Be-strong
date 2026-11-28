@@ -32,6 +32,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - **Gsm liggend** (`(orientation: landscape) and (max-height: 500px)`): de menubalk onderaan wordt een **icoonstrook links van 64 px** (namen voor schermlezers), `--nav-h` = 0, de "workout bezig"-balk schuift naast de strook. Ook op een Pro Max ≥ 900 px (daar vervangt de strook de zijbalk; Instellingen via het tandwiel op Profiel). CSS onderaan `src/index.css` (`nav.bottom-nav`, `aside.app-side`, `.app-content`, `.workout-bar`).
 - Gsm staand en laptop-navigatie ongewijzigd (390×844 pixel-identiek). Getest: `tsc`, 51 unit tests, eslint, screenshots met nepdata op 1920/1440/1280/1024/390/844, licht/donker, ook een lopende workout liggend.
 
+- **Themaknop rechtsboven (28/11, Bjorns keuze):** in de paginakop helemaal rechts een vierkant knopje (radius 12 px): zon in donker, maan in licht; één tik = licht ↔ donker (stand "automatisch" kan niet meer via de knop, een oude "auto"-keuze blijft werken tot je tikt). De oude themaknop is weg uit de zijbalk en uit Instellingen. `ThemeIconButton` in `src/components/ThemeToggle.tsx`, altijd laatst in `PageHeader`.
 **Half af / niet getest:**
 - End-to-end-tests (Playwright) bestaan maar zijn nooit gedraaid: dat vraagt een lokale Supabase met Docker.
 - De laatste wijzigingen (zoekvenster boven het iPhone-toetsenbord, cardio met tijd + stand, template-velden) zijn getest in de browser op gsm-formaat, maar nog niet bevestigd op Bjorns echte iPhone.

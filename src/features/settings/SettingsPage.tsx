@@ -8,7 +8,6 @@ import { Card } from '@/components/ui/Card';
 import { Spinner } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { SyncIndicator } from '@/components/layout/SyncIndicator';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { InstallCard } from '@/components/InstallCard';
 import { useExercises, useOutboxCount, useProfile } from '@/lib/db/hooks';
 import { saveProfile, saveTemplate } from '@/lib/db/repo';
@@ -165,7 +164,6 @@ export default function SettingsPage() {
 
         <Card className="space-y-2 p-4">
           <p className="font-semibold">Gegevens en account</p>
-          <ThemeToggle className="-mx-1 border border-line" />
           <Button block icon={<Download size={16} />} onClick={exportBackup}>
             Back-up exporteren (JSON)
           </Button>
