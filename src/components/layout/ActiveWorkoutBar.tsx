@@ -14,7 +14,7 @@ export function ActiveWorkoutBar() {
     <button
       type="button"
       onClick={openSheet}
-      className="fixed inset-x-2 z-30 flex min-h-[52px] items-center gap-3 rounded-2xl border border-accent/50 bg-surface px-4 text-left shadow-pop desk:bottom-4 desk:left-auto desk:right-6 desk:w-96"
+      className="workout-bar fixed inset-x-2 z-30 flex min-h-[52px] items-center gap-3 rounded-2xl border border-accent/50 bg-surface px-4 text-left shadow-pop desk:bottom-4 desk:left-auto desk:right-6 desk:w-96"
       style={{ bottom: 'calc(var(--nav-h) + var(--safe-bottom) + 8px)' }}
     >
       <span className="relative flex h-2.5 w-2.5">

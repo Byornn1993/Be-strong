@@ -30,15 +30,15 @@ function BottomItem({ to, label, icon: Icon, primary }: Item) {
       {({ isActive }) =>
         primary ? (
           <>
-            <span className="-mt-3 flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink shadow-gold">
+            <span className="nav-start -mt-3 flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink shadow-gold">
               <Icon size={24} strokeWidth={2.4} />
             </span>
-            <span className={isActive ? 'text-text' : 'text-muted'}>{label}</span>
+            <span className={`nav-label ${isActive ? 'text-text' : 'text-muted'}`}>{label}</span>
           </>
         ) : (
           <>
             <Icon size={21} strokeWidth={2} className={isActive ? 'text-accent' : 'text-muted'} />
-            <span className={isActive ? 'text-text' : 'text-muted'}>{label}</span>
+            <span className={`nav-label ${isActive ? 'text-text' : 'text-muted'}`}>{label}</span>
           </>
         )
       }
@@ -82,7 +82,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
   return (
     <div className="min-h-dvh desk:flex" style={{ paddingLeft: 'var(--safe-left)', paddingRight: 'var(--safe-right)' }}>
       {/* Zijbalk vanaf 900px */}
-      <aside className="sticky top-0 hidden h-dvh w-[240px] shrink-0 flex-col border-r border-card-line bg-side px-4 py-5 backdrop-blur-md desk:flex">
+      <aside className="app-side sticky top-0 hidden h-dvh w-[240px] shrink-0 flex-col border-r border-card-line bg-side px-4 py-5 backdrop-blur-md desk:flex">
         <div className="mb-7 flex items-center gap-3 px-1">
           <Logo size={38} />
           <div>
@@ -102,7 +102,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1">
+      <div className="app-content min-w-0 flex-1">
         <div className="desk:hidden" style={{ paddingTop: 'var(--safe-top)' }} />
         {syncProblem && (
           <div className={`flex justify-center border-b desk:hidden ${sync.tone === 'danger' ? 'border-danger/20 bg-danger/10' : 'border-warn/20 bg-warn/10'}`}>
@@ -110,7 +110,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           </div>
         )}
         <main
-          className="mx-auto w-full max-w-6xl desk:px-8"
+          className="mx-auto w-full max-w-[1800px] desk:px-8"
           style={{ paddingBottom: `calc(var(--nav-h) + var(--safe-bottom) + ${active ? '64px' : '16px'})` }}
         >
           <ErrorBoundary key={location.pathname}>
@@ -124,7 +124,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
       {/* Onderste menu onder 900px */}
       <nav
         aria-label="Hoofdnavigatie"
-        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-card-line bg-bg desk:hidden"
+        className="bottom-nav fixed inset-x-0 bottom-0 z-30 flex border-t border-card-line bg-bg desk:hidden"
         style={{ paddingBottom: 'var(--safe-bottom)', height: 'calc(var(--nav-h) + var(--safe-bottom))' }}
       >
         {NAV.map((n) => (

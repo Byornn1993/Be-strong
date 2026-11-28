@@ -95,7 +95,7 @@ export default function ExercisesPage() {
       ) : list.length === 0 ? (
         <EmptyState title="Geen oefeningen gevonden" text="Pas je filters aan of maak een eigen oefening." />
       ) : (
-        <ul className="grid gap-x-4 px-2 md:grid-cols-2 desk:px-0 xl:grid-cols-3">
+        <ul className="grid gap-x-4 px-2 md:grid-cols-2 desk:px-0 xl:grid-cols-3 min-[1600px]:grid-cols-4">
           {list.map((e) => (
             <li key={e.id}>
               <Link to={`/exercises/${e.id}`} className="flex min-h-[60px] items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface">

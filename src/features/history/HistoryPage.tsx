@@ -185,7 +185,7 @@ export default function HistoryPage() {
                 <h2 className="mb-2 mt-2 text-sm font-semibold capitalize text-muted">
                   {formatMonth(new Date(Number(month.slice(0, 4)), Number(month.slice(5)) - 1, 1))} · {list.length}
                 </h2>
-                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 min-[1600px]:grid-cols-4">
                   {list.map((w) => (
                     <WorkoutCard key={w.id} w={w} />
                   ))}

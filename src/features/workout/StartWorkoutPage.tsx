@@ -105,7 +105,7 @@ export default function StartWorkoutPage() {
             folders.map(([folder, list]) => (
               <div key={folder} className="mb-5">
                 {folders.length > 1 && <p className="mb-2 text-sm font-semibold text-muted">{folder}</p>}
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 min-[1600px]:grid-cols-4">
                   {list.map((t) => (
                     <div key={t.id} className="card relative transition hover:border-accent/40">
                       <button type="button" className="block w-full p-4 pr-14 text-left" onClick={() => setPreview(t)}>

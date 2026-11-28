@@ -317,3 +317,31 @@ input[type='number']::-webkit-outer-spin-button {
 .anim-toast {
   animation: toast-in 160ms ease-out;
 }
+
+/* ── Design-standaard Magnum Opus (28/11, zie ../DESIGN-STANDAARD.md) ──────────────────────────
+   Gsm liggend (laag scherm): de menubalk onderaan wordt een smalle icoonstrook links (64 px), zoals
+   Aurum. Zo blijft de volle hoogte (± 390 px) voor de inhoud. Namen blijven voor schermlezers.
+   Geldt ook voor een brede Pro Max (≥ 900 px): daar komt de strook in de plaats van de zijbalk. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --nav-h: 0px; }
+  aside.app-side { display: none !important; }
+  .app-content { padding-left: 64px; }
+  nav.bottom-nav {
+    display: flex !important;
+    top: 0;
+    right: auto;
+    width: calc(64px + var(--safe-left));
+    height: auto !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: max(8px, var(--safe-top)) 6px max(8px, var(--safe-bottom)) calc(6px + var(--safe-left)) !important;
+    border-top: 0;
+    border-right: 1px solid var(--card-line);
+  }
+  nav.bottom-nav > a { flex: none; min-height: 50px; border-radius: 12px; }
+  nav.bottom-nav > a[aria-current='page'] { background: var(--accent-soft, color-mix(in srgb, var(--accent) 18%, transparent)); }
+  nav.bottom-nav .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  nav.bottom-nav .nav-start { margin-top: 0; width: 44px; height: 44px; }
+  .workout-bar { left: calc(72px + var(--safe-left)) !important; }
+}

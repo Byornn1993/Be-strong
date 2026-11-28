@@ -27,6 +27,11 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - Offline werken + sync met conflictmelding; sync-problemen zichtbaar bovenaan op gsm.
 - Licht/donker thema in de Bjorn huisstijl.
 
+**Design-standaard (28/11 avond, lokaal gecommit):** Athanor volgt `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS.
+- Inhoud tot **1800 px** (was `max-w-6xl` = 1152). Geschiedenis, Oefeningen, Metingen en templates 4 per rij vanaf 1600 px.
+- **Gsm liggend** (`(orientation: landscape) and (max-height: 500px)`): de menubalk onderaan wordt een **icoonstrook links van 64 px** (namen voor schermlezers), `--nav-h` = 0, de "workout bezig"-balk schuift naast de strook. Ook op een Pro Max ≥ 900 px (daar vervangt de strook de zijbalk; Instellingen via het tandwiel op Profiel). CSS onderaan `src/index.css` (`nav.bottom-nav`, `aside.app-side`, `.app-content`, `.workout-bar`).
+- Gsm staand en laptop-navigatie ongewijzigd (390×844 pixel-identiek). Getest: `tsc`, 51 unit tests, eslint, screenshots met nepdata op 1920/1440/1280/1024/390/844, licht/donker, ook een lopende workout liggend.
+
 **Half af / niet getest:**
 - End-to-end-tests (Playwright) bestaan maar zijn nooit gedraaid: dat vraagt een lokale Supabase met Docker.
 - De laatste wijzigingen (zoekvenster boven het iPhone-toetsenbord, cardio met tijd + stand, template-velden) zijn getest in de browser op gsm-formaat, maar nog niet bevestigd op Bjorns echte iPhone.
