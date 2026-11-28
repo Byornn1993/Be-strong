@@ -1,6 +1,7 @@
 # HANDOVER: Be Strong
 
 > **Naam vanaf 28/11/2026: Athanor** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Be Strong.
+> 28/11: ook het inlogscherm (titel "Athanor", wachtwoord-tip) en de meta-omschrijving in `index.html` gebruiken de nieuwe naam. "Stronger than yesterday." blijft als slogan. InstallCard noemt bewust nog het oude Be Strong-icoon. Pushen: `Push Athanor.cmd`.
 
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
