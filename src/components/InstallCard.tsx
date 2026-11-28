@@ -43,10 +43,10 @@ export function InstallCard() {
 
       {canInstall && (
         <Button variant="primary" block icon={<Download size={16} />} onClick={install}>
-          Installeer Be Strong
+          Installeer Athanor
         </Button>
       )}
-      {done && <p className="text-sm text-accent">Geïnstalleerd. Je vindt Be Strong nu bij je apps.</p>}
+      {done && <p className="text-sm text-accent">Geïnstalleerd. Je vindt Athanor nu bij je apps.</p>}
 
       <div className="space-y-1 rounded-sm2 border border-line-2 p-3 text-sm">
         <p className="flex items-center gap-2 font-medium">
@@ -60,7 +60,7 @@ export function InstallCard() {
           <li>
             Tik op <em>Deel</em> (vierkantje met pijl) › <em>Zet op beginscherm</em> › <em>Voeg toe</em>.
           </li>
-          <li>Open Be Strong via het nieuwe icoon en log één keer in.</li>
+          <li>Open Athanor via het nieuwe icoon en log één keer in.</li>
         </ol>
       </div>
 
@@ -70,7 +70,7 @@ export function InstallCard() {
         </p>
         <ol className="list-decimal space-y-0.5 pl-5 text-muted">
           <li>
-            Al geïnstalleerd? Open de Be Strong-app › menu <em>⋮</em> rechtsboven › <em>Be Strong verwijderen</em>.
+            Al geïnstalleerd? Open de app › menu <em>⋮</em> rechtsboven › <em>Be Strong (of Athanor) verwijderen</em>.
           </li>
           <li>Open de link hieronder in Chrome of Edge.</li>
           <li>
@@ -82,7 +82,7 @@ export function InstallCard() {
       <a href={APP_LINK} target="_blank" rel="noreferrer" className="block break-all rounded-sm2 bg-primary px-3 py-2 text-center text-sm font-medium text-accent">
         {APP_LINK}
       </a>
-      {installed && <p className="text-xs text-muted">Je gebruikt Be Strong nu als geïnstalleerde app.</p>}
+      {installed && <p className="text-xs text-muted">Je gebruikt Athanor nu als geïnstalleerde app.</p>}
     </Card>
   );
 }

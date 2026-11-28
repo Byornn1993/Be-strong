@@ -97,7 +97,7 @@ export default function ProfilePage() {
           <div className="card">
             <EmptyState
               icon={<Dumbbell />}
-              title="Welkom bij Be Strong"
+              title="Welkom bij Athanor"
               text="Je dashboard vult zich met echte cijfers zodra je workouts logt of je Strong-geschiedenis importeert."
               action={
                 <div className="flex flex-wrap justify-center gap-2">

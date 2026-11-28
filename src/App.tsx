@@ -29,7 +29,7 @@ const SyncPage = lazy(() => import('@/features/settings/SyncPage'));
 /** Beschermde routes: zonder sessie geen lokale database en geen data. */
 function Protected() {
   const { session, loading, ready, dbError } = useAuth();
-  if (loading) return <Spinner label="Be Strong laden…" />;
+  if (loading) return <Spinner label="Athanor laden…" />;
   if (!session) return <Navigate to="/login" replace />;
   if (!ready) return <OpeningDb userId={session.user.id} error={dbError} />;
   return (

@@ -126,7 +126,7 @@ export default function LoginPage() {
           <p role="alert" className="text-sm text-danger">
             {error}
             {mode === 'password' && /klopt niet/.test(error) && (
-              <span className="mt-1 block text-xs text-muted">Tip: je browser kan het wachtwoord van Bjorn Finance invullen (zelfde adres). Typ het Be Strong-wachtwoord zelf.</span>
+              <span className="mt-1 block text-xs text-muted">Tip: je browser kan het wachtwoord van Aurum invullen (zelfde adres). Typ het Be Strong-wachtwoord zelf.</span>
             )}
           </p>
         )}
