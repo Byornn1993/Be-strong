@@ -18,7 +18,7 @@ export function AuthScreen({ children }: { children: React.ReactNode }) {
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo size={64} />
           <h1 className="mt-4 text-3xl font-bold tracking-tight">
-            Be <span className="text-accent">Strong</span>
+            Atha<span className="text-accent">nor</span>
           </h1>
           <p className="mt-1 text-muted">Stronger than yesterday.</p>
         </div>
@@ -126,7 +126,7 @@ export default function LoginPage() {
           <p role="alert" className="text-sm text-danger">
             {error}
             {mode === 'password' && /klopt niet/.test(error) && (
-              <span className="mt-1 block text-xs text-muted">Tip: je browser kan het wachtwoord van Aurum invullen (zelfde adres). Typ het Be Strong-wachtwoord zelf.</span>
+              <span className="mt-1 block text-xs text-muted">Tip: je browser kan het wachtwoord van Aurum invullen (zelfde adres). Typ het Athanor-wachtwoord zelf.</span>
             )}
           </p>
         )}
