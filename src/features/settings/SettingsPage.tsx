@@ -178,7 +178,7 @@ export default function SettingsPage() {
           </Button>
         </Card>
       </div>
-      <p className="px-4 py-6 text-center text-xs text-faint">Be Strong · v{__APP_VERSION__}</p>
+      <p className="px-4 py-6 text-center text-xs text-faint">Athanor · v{__APP_VERSION__}</p>
       {dialog}
     </div>
   );
