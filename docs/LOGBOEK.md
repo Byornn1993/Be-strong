@@ -51,7 +51,9 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 - `CLAUDE.md` (werkafspraken voor Claude) en dit logboek toegevoegd.
 - Project verhuisd naar `Documenten\Persoonlijke apps\Be strong`. `HANDOVER.md` toegevoegd voor de overstap naar Claude Cowork; huisstijlgids gekopieerd naar `docs/huisstijl/`; CLAUDE.md bijgewerkt met vaste werkafspraken en stijlvoorkeuren.
 - `SUPABASE_SHARED.md` aangevuld met Our Network (prefix `net_`), gelijk aan de kopie in B lists. Oude kopie `Documenten\Be strong` verwijderd.
-- 29/11: **glazen menubalk** (zoals Aurum en Ordo): gsm zwevend onderaan, liggend zwevende strook links, laptop zwevend glaspaneel met tekst; Instellingen direct onder de menu-items. Alleen CSS (`src/index.css`, onderaan).
+
+**29 november**
+- **Glazen menubalk** (zoals Aurum en Ordo): gsm zwevend onderaan, liggend zwevende strook links, laptop zwevend glaspaneel met tekst; Instellingen direct onder de menu-items. Alleen CSS (`src/index.css`, onderaan).
 
 ## Nog niet gedaan / ideeën
 - End-to-end-test met een lokale Supabase (vraagt Docker op de laptop).
