@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, type ReactNode } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, type MouseEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Dumbbell, History, Plus, Ruler, Settings, User } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { ErrorBoundary, Spinner } from '@/components/ui/States';
@@ -22,10 +23,46 @@ const NAV = [
 
 type Item = { to: string; label: string; icon: typeof User; primary?: boolean };
 
+// 29/11: pagina's schuiven opzij bij het wisselen via het menu, zoals Aurum v68 en Ordo lists-v30. Richting volgt de volgorde
+// van het menu (naar rechts/lager = nieuwe pagina komt van rechts). Alleen <main> schuift, het menu blijft staan (CSS in index.css).
+// View Transitions-API (Safari 18+, Chrome); zonder die API of met 'beperk beweging' wisselt de pagina zoals vroeger.
+// De pagina wordt eerst geladen (lazy), zodat er geen laadicoon binnenschuift.
+const SLIDE_ORDER = ['/profile', '/history', '/workout', '/exercises', '/measure', '/settings'];
+const PRELOAD: Record<string, () => Promise<unknown>> = {
+  '/profile': () => import('@/features/profile/ProfilePage'),
+  '/history': () => import('@/features/history/HistoryPage'),
+  '/workout': () => import('@/features/workout/StartWorkoutPage'),
+  '/exercises': () => import('@/features/exercises/ExercisesPage'),
+  '/measure': () => import('@/features/measure/MeasurePage'),
+  '/settings': () => import('@/features/settings/SettingsPage'),
+};
+type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+
+function useSlideNav() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  return (to: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    const doc = document as ViewTransitionDoc;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || pathname === to) return;
+    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const from = SLIDE_ORDER.findIndex((p) => pathname === p || pathname.startsWith(p + '/'));
+    const dir = SLIDE_ORDER.indexOf(to) < from ? 'prev' : 'next';
+    void (PRELOAD[to]?.() ?? Promise.resolve())
+      .catch(() => undefined)
+      .then(() => {
+        document.documentElement.dataset.slide = dir;
+        const t = doc.startViewTransition!(() => flushSync(() => navigate(to)));
+        void t.finished.finally(() => delete document.documentElement.dataset.slide);
+      });
+  };
+}
+
 /** Onderste menu (mobiel): actief = witte tekst + gouden icoon. "Start" is een ronde gouden knop. */
 function BottomItem({ to, label, icon: Icon, primary }: Item) {
+  const slide = useSlideNav();
   return (
-    <NavLink to={to} className="flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[11.5px] font-medium">
+    <NavLink to={to} onClick={slide(to)} className="flex min-h-[48px] flex-1 flex-col items-center justify-center gap-0.5 text-[11.5px] font-medium">
       {({ isActive }) =>
         primary ? (
           <>
@@ -47,9 +84,11 @@ function BottomItem({ to, label, icon: Icon, primary }: Item) {
 
 /** Zijbalk (desktop): actief = gouden zachte achtergrond, gouden streep links en gouden icoon. */
 function SideItem({ to, label, icon: Icon, primary }: Item) {
+  const slide = useSlideNav();
   return (
     <NavLink
       to={to}
+      onClick={slide(to)}
       className={({ isActive }) =>
         `flex min-h-[44px] items-center gap-3 rounded-sm2 px-3 text-sm font-medium transition-colors duration-150 ${
           isActive ? 'bg-primary text-text shadow-[inset_3px_0_0_var(--accent)]' : 'text-muted hover:bg-champ/[0.07] hover:text-text'

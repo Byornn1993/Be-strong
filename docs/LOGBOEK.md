@@ -54,6 +54,7 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 
 **29 november**
 - **Glazen menubalk** (zoals Aurum en Ordo): gsm zwevend onderaan, liggend zwevende strook links, laptop zwevend glaspaneel met tekst; Instellingen direct onder de menu-items. Alleen CSS (`src/index.css`, onderaan).
+- **Schuivende pagina's** bij het wisselen via het menu (zoals Aurum en Ordo): `useSlideNav` in `AppShell.tsx` (View Transitions + `flushSync`, pagina eerst vooraf geladen), CSS onderaan `src/index.css`.
 
 ## Nog niet gedaan / ideeën
 - End-to-end-test met een lokale Supabase (vraagt Docker op de laptop).

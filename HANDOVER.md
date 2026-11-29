@@ -17,6 +17,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
+**29/11: schuivende pagina's** bij het wisselen via het menu (onder- en zijbalk), zoals Aurum v68/Ordo lists-v30. `useSlideNav()` in `src/components/layout/AppShell.tsx`: laadt de lazy pagina eerst (`PRELOAD`), dan `document.startViewTransition(() => flushSync(() => navigate(to)))`; richting volgens `SLIDE_ORDER` (menu-volgorde). Alleen `main` schuift (`view-transition-name: page`); menu, zijbalk en workoutbalk springen meteen om. Geen animatie zonder API (iOS < 18), met 'beperk beweging' of bij ctrl/cmd-klik. Typecheck + eslint groen; getest met video-opname (vite dev, nep-Supabase) op 390×844 en 1440×900.
+
 **29/11: glazen menubalk** (zoals Aurum v66/v67, Ordo lists-v29), alleen CSS onderaan `src/index.css`. Gsm rechtop: zwevende balk (12 px van de randen, radius 30, `backdrop-filter`), `--nav-h` 74 px (64 balk + 10 ruimte) zodat workoutbalk/meldingen mee opschuiven; actief = goud icoon + gloed + puntje; Start-knop 38 px rond met gouden verloop. Liggend: zwevende strook links (64 px). Laptop (≥ 900 px): `aside.app-side` zwevend glaspaneel (236 px, 16 px van de randen); Instellingen direct onder de menu-items (niet meer onderaan). Getest in headless Chromium (vite dev + nep-Supabase, lege data) op 390×844, 844×390, 1440×900, licht en donker. Nog niet op de iPhone.
 **Werkt (live, dagelijks gebruikt):**
 - Inloggen (registratie staat uit), wachtwoord vergeten.
