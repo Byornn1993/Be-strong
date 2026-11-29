@@ -16,6 +16,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 **Be Strong: "Stronger than yesterday".** Persoonlijke fitness-app van Bjorn, gebouwd als vervanger van de app Strong. Je logt er workouts mee (sets, gewicht, reps, cardio), werkt met templates, ziet "Vorige" waarden, een rusttimer, PR's, geschiedenis met kalender, lichaamsmetingen, doelen en een dashboard. Het is een PWA: geïnstalleerd op zijn iPhone (beginscherm) en op zijn laptop, werkt offline en synchroniseert met Supabase.
 
 ## 2. Huidige status
+
+**29/11: glazen menubalk** (zoals Aurum v66/v67, Ordo lists-v29), alleen CSS onderaan `src/index.css`. Gsm rechtop: zwevende balk (12 px van de randen, radius 30, `backdrop-filter`), `--nav-h` 74 px (64 balk + 10 ruimte) zodat workoutbalk/meldingen mee opschuiven; actief = goud icoon + gloed + puntje; Start-knop 38 px rond met gouden verloop. Liggend: zwevende strook links (64 px). Laptop (≥ 900 px): `aside.app-side` zwevend glaspaneel (236 px, 16 px van de randen); Instellingen direct onder de menu-items (niet meer onderaan). Getest in headless Chromium (vite dev + nep-Supabase, lege data) op 390×844, 844×390, 1440×900, licht en donker. Nog niet op de iPhone.
 **Werkt (live, dagelijks gebruikt):**
 - Inloggen (registratie staat uit), wachtwoord vergeten.
 - Workout starten (leeg of uit template, ▶-knop = 2 tikken), sets loggen met "Vorige", afvinken (geen toetsenbord), rusttimer, pauze, supersets, set verwijderen door naar links te vegen, oefeningen verslepen (vasthouden), Finish/opslaan/weggooien.
