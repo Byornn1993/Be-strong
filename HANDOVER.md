@@ -17,6 +17,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
+- **30/11 opstartscherm** (`index.html`: `#splash` + inline CSS en script, zelfde stijl als Ordo): halter-animatie, ten vroegste weg na ± 2,3 s, zodra `#root` iets bevat. Na push: op de iPhone bekijken.
+
 **30/11: themaknop-animatie zonder scale():** geen scale()-animaties meer in het thema-icoon (Bjorns screenshot: titel en knop bovenaan wazig op de iPhone; waarschijnlijk tekende Safari de kop op de laagste schaal van de animatie). Stralen krimpen nu via `stroke-dasharray` (8 losse stralen met `pathLength="1"`, getekend van binnen naar buiten), sterretjes groeien via `stroke-width` en draaien; maan blijft wiegen (alleen rotatie). Nog te bevestigen op de iPhone.
 
 **30/11: geanimeerde themaknop rechtsboven** (zelfde als Ordo lists-v51): nieuw `src/components/ThemeGlyph.tsx` (inline SVG met `.th-ry`/`.th-mn`/`.th-st`), gebruikt in `ThemeIconButton`; CSS `.th-anim` onderaan `src/index.css`; stil bij "minder beweging". Typecheck en build groen, unit-tests groen (alleen `tests/rls/cardioMigration` faalt in de VM omdat die de echte database nodig heeft).

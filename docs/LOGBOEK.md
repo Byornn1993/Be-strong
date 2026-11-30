@@ -66,3 +66,6 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 
 **30 november: themaknop beweegt**
 - Het zonnetje rechtsboven laat zijn stralen om beurten korter en langer worden; de maan wiegt en er ploppen sterretjes op, net als in Ordo, Aurum en Unio.
+
+**30 november: opstartscherm**
+- Bij het openen verschijnt het logo in een goudomrand vlak: eerst de stang, dan schuiven de gewichten erop en wipt de halter op; daarna "Athanor" en "Waar kracht gesmeed wordt." met een gouden laadlijntje. Staat in `index.html` (geen build-wijziging), verdwijnt zodra de app getekend is maar ten vroegste na ± 2,3 s, ten laatste na 4,5 s; stil bij "beperk beweging". Getest als losse pagina in Chromium, niet op een echte iPhone.
