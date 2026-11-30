@@ -60,3 +60,6 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 - End-to-end-test met een lokale Supabase (vraagt Docker op de laptop).
 - Afbeeldingen bij oefeningen (gratis free-exercise-db).
 - Bij heel veel workouts: pagina's alleen laden wat ze nodig hebben.
+
+**30 november: superset-knop gerepareerd**
+- In de lopende workout heet de knop nu "Uit superset halen" als de oefening in een superset zit en haalt hij die oefening eruit (vroeger koppelde hij bij de laatste van de superset de volgende oefening erbij). Niet in een superset: "Superset met volgende" zoals voordien. Nieuwe tests voor supersets.

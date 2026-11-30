@@ -328,7 +328,13 @@ export function ActiveWorkoutSheet() {
         onClose={() => setMenuFor(null)}
         onMove={(dir) => menuFor && update((w) => L.moveExercise(w, menuFor.id, dir))}
         onReplace={() => menuFor && setPicker({ mode: 'replace', weId: menuFor.id })}
-        onSuperset={() => menuFor && update((w) => ({ ...w, exercises: L.toggleSupersetWithNext(w.exercises, menuFor.id) }))}
+        onSuperset={() =>
+          menuFor &&
+          update((w) => ({
+            ...w,
+            exercises: menuFor.supersetGroup ? L.removeFromSuperset(w.exercises, menuFor.id) : L.toggleSupersetWithNext(w.exercises, menuFor.id),
+          }))
+        }
         onRemove={() => menuFor && update((w) => ({ ...w, exercises: w.exercises.filter((e) => e.id !== menuFor.id) }))}
         onNote={(note) => menuFor && update((w) => L.updateExercise(w, menuFor.id, (e) => ({ ...e, note })))}
         onRest={(sec) => menuFor && update((w) => L.updateExercise(w, menuFor.id, (e) => ({ ...e, restSec: sec })))}

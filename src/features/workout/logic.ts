@@ -131,6 +131,35 @@ export function toggleSupersetWithNext<T extends { id: string; supersetGroup: st
   return list.map((e, k) => (k === i || k === i + 1 ? { ...e, supersetGroup: group } : e));
 }
 
+/**
+ * Supersetgroepen opschonen: een groep bestaat alleen uit oefeningen die direct na elkaar staan, en heeft er minstens twee.
+ * Een losse oefening verliest haar groep; staat dezelfde groep op twee plaatsen, dan krijgt het tweede stuk een eigen groep.
+ */
+export function normalizeSupersets<T extends { id: string; supersetGroup: string | null }>(list: T[]): T[] {
+  const out = list.map((e) => ({ ...e }));
+  const seen = new Set<string>();
+  let i = 0;
+  while (i < out.length) {
+    const g = out[i]!.supersetGroup;
+    if (!g) { i++; continue; }
+    let j = i;
+    while (j + 1 < out.length && out[j + 1]!.supersetGroup === g) j++;
+    if (j === i) out[i]!.supersetGroup = null;
+    else {
+      const group = seen.has(g) ? newId().slice(0, 8) : g;
+      for (let k = i; k <= j; k++) out[k]!.supersetGroup = group;
+      seen.add(group);
+    }
+    i = j + 1;
+  }
+  return out;
+}
+
+/** Eén oefening uit haar superset halen; de rest van de groep blijft een superset als er nog minstens twee naast elkaar staan. */
+export function removeFromSuperset<T extends { id: string; supersetGroup: string | null }>(list: T[], id: string): T[] {
+  return normalizeSupersets(list.map((e) => (e.id === id ? { ...e, supersetGroup: null } : e)));
+}
+
 export function countSets(w: Pick<ActiveWorkout, 'exercises'>): { done: number; open: number } {
   let done = 0;
   let open = 0;

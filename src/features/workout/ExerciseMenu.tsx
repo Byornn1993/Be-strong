@@ -65,8 +65,9 @@ function ExerciseMenuBody({
         <Button icon={<RefreshCw size={16} />} onClick={act(onReplace)}>
           Vervangen
         </Button>
-        <Button icon={<Link2 size={16} />} disabled={isLast} onClick={act(onSuperset)}>
-          {we.supersetGroup ? 'Superset aan/uit' : 'Superset met volgende'}
+        {/* In een superset: deze oefening eruit halen. Anders: koppelen met de volgende (niet bij de laatste). */}
+        <Button icon={<Link2 size={16} />} disabled={!we.supersetGroup && isLast} onClick={act(onSuperset)}>
+          {we.supersetGroup ? 'Uit superset halen' : 'Superset met volgende'}
         </Button>
       </div>
       <label className="block">
