@@ -17,6 +17,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
+**30/11: themaknop-animatie zonder scale():** geen scale()-animaties meer in het thema-icoon (Bjorns screenshot: titel en knop bovenaan wazig op de iPhone; waarschijnlijk tekende Safari de kop op de laagste schaal van de animatie). Stralen krimpen nu via `stroke-dasharray` (8 losse stralen met `pathLength="1"`, getekend van binnen naar buiten), sterretjes groeien via `stroke-width` en draaien; maan blijft wiegen (alleen rotatie). Nog te bevestigen op de iPhone.
+
 **30/11: geanimeerde themaknop rechtsboven** (zelfde als Ordo lists-v51): nieuw `src/components/ThemeGlyph.tsx` (inline SVG met `.th-ry`/`.th-mn`/`.th-st`), gebruikt in `ThemeIconButton`; CSS `.th-anim` onderaan `src/index.css`; stil bij "minder beweging". Typecheck en build groen, unit-tests groen (alleen `tests/rls/cardioMigration` faalt in de VM omdat die de echte database nodig heeft).
 
 **30/11: knop "Superset aan/uit" gerepareerd** (Bjorns melding: werkte niet). Oorzaak: bij de laatste oefening van een superset koppelde de knop de *volgende* oefening erbij in plaats van de oefening los te maken (en bij de allerlaatste oefening was hij uitgeschakeld). Nu: in een superset heet de knop **Uit superset halen** en haalt hij precies die oefening eruit (`removeFromSuperset` + `normalizeSupersets` in `src/features/workout/logic.ts`: groepen blijven aaneengesloten en hebben minstens 2 oefeningen); niet in een superset = **Superset met volgende** zoals voordien. Tests: `tests/unit/superset.test.ts` (5), typecheck + eslint groen. Template-editor ongewijzigd.
