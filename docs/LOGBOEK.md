@@ -69,3 +69,6 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 
 **30 november: opstartscherm**
 - Bij het openen verschijnt het logo in een goudomrand vlak: eerst de stang, dan schuiven de gewichten erop en wipt de halter op; daarna "Athanor" en "Waar kracht gesmeed wordt." met een gouden laadlijntje. Staat in `index.html` (geen build-wijziging), verdwijnt zodra de app getekend is maar ten vroegste na ± 2,3 s, ten laatste na 4,5 s; stil bij "beperk beweging". Getest als losse pagina in Chromium, niet op een echte iPhone.
+
+**1 december: opstartscherm zonder sprong**
+- Opstartscherm (1/12, Bjorns schermopname): het logo sprong de eerste 2–3 beeldjes ± 30 pt omlaag. Oorzaak: bij het openen is de app op de iPhone (status bar black-translucent) heel even minder hoog, en `top: 50%` volgde dat. Nu staan logo en tekst op `--sp-cy` = screen.height / 2 (gezet door een klein script direct na `#splash`, alleen als losse app op een aanraakscherm in staande stand); verder ongewijzigd. Aurum (status bar default) had dit niet. Getest met nagebootst kleiner venster: verschil 0. Niet op een echte iPhone getest.
