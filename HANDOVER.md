@@ -5,7 +5,7 @@
 
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
-- **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Be strong`
+- **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Be strong`
 - **Live app:** https://byornn1993.github.io/Be-strong/
 - **Code:** https://github.com/Byornn1993/Be-strong (publiek, branch `main`)
 - **Laatst bijgewerkt:** 21 november 2026
@@ -202,7 +202,7 @@ Functies (RPC, met de rechten van de gebruiker): `upsert_workout`, `upsert_templ
 5. Bij veel meer workouts: pagina's alleen laden wat ze nodig hebben (nu laadt elke pagina alle workouts).
 
 ## 11. Samenhang met de andere apps
-Bjorns apps staan in `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\` en delen één huisstijl ([docs/huisstijl](docs/huisstijl/)) met gloedachtergrond en doorschijnende kaarten.
+Bjorns apps staan in `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\` en delen één huisstijl ([docs/huisstijl](docs/huisstijl/)) met gloedachtergrond en doorschijnende kaarten.
 | App | Bijnaam | Map | Data |
 |---|---|---|---|
 | **Be Strong** | B strong | `Be strong` | **eigen** Supabase-project (eigenaar) |

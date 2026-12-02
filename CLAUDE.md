@@ -3,7 +3,7 @@
 Dit bestand wordt bij elke sessie in deze map automatisch gelezen. Houd het actueel.
 
 ## Werkmap
-- Werk **altijd en alleen** in `C:\Users\Gebruiker\OneDrive\Documenten\Persoonlijke apps\Be strong` (git, branch `main`). Maak of wijzig geen bestanden buiten deze map (uitzondering: tijdelijke kladbestanden in de scratchpad van de sessie).
+- Werk **altijd en alleen** in `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Be strong` (git, branch `main`). Maak of wijzig geen bestanden buiten deze map (uitzondering: tijdelijke kladbestanden in de scratchpad van de sessie).
 - **Sla alle data van dit project in deze map op** (exports, imports, referentiebestanden, notities). Persoonlijke data hoort in de hoofdmap of in een map die in `.gitignore` staat, nooit in git.
 - De oude kopie in `C:\Users\Gebruiker\OneDrive\Documenten\Be strong` is op 21 november 2026 verwijderd (met Bjorns akkoord).
 - Nieuwe sessie zonder voorkennis? Lees eerst [HANDOVER.md](HANDOVER.md).
