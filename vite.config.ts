@@ -55,7 +55,11 @@ export default defineConfig({
         globIgnores: ['**/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*.woff2'],
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/^\/auth\//],
-        runtimeCaching: [],
+        runtimeCaching: [
+          // Opstartbeelden per seizoen (2/12): bij eerste gebruik bewaren, zodat ze ook offline verschijnen.
+          { urlPattern: ({ url }) => url.pathname.includes('/splash/') && url.pathname.endsWith('.jpg'), handler: 'CacheFirst',
+            options: { cacheName: 'splash-seizoen', expiration: { maxEntries: 20 } } },
+        ],
         cleanupOutdatedCaches: true,
       },
     }),
