@@ -16,12 +16,14 @@ import { formatNumber } from '@/domain/format';
 import { MeasurementForm } from './MeasurementForm';
 import { Delta } from './MeasurePage';
 import { toast } from '@/components/ui/Toast';
+import { useFlashIds } from '@/components/ui/flair';
 
 export default function MeasureTypePage() {
   const { typeId } = useParams();
   const types = useMeasurementTypes();
   const all = useMeasurements();
   const { confirm, dialog } = useConfirm();
+  const flashed = useFlashIds();
   const [period, setPeriod] = useState<MeasurePeriod>('6m');
   const [editing, setEditing] = useState<Measurement | null>(null);
   const [adding, setAdding] = useState(false);
@@ -76,7 +78,7 @@ export default function MeasureTypePage() {
         <Card className="divide-y divide-border">
           {list.length === 0 && <EmptyState title="Nog geen metingen" action={<Button variant="primary" onClick={() => setAdding(true)}>Eerste meting toevoegen</Button>} />}
           {[...list].reverse().map((m) => (
-            <div key={m.id} className="flex items-center gap-2 px-4 py-2">
+            <div key={m.id} className={`flex items-center gap-2 px-4 py-2${flashed.includes(m.id) ? ' anim-flash' : ''}`}>
               <div className="min-w-0 flex-1">
                 <p className="font-medium tabular-nums">
                   {formatNumber(m.value)} {m.unit}

@@ -7,7 +7,7 @@ import { EQUIPMENT_LABELS, MUSCLE_LABELS, TYPE_LABELS } from '@/domain/exerciseT
 import { saveExercise } from '@/lib/db/repo';
 import { requireUserId } from '@/lib/db/session';
 import { newId } from '@/lib/ids';
-import { toast } from '@/components/ui/Toast';
+import { useSavedFlair } from '@/components/ui/flair';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Naam is verplicht').max(120),
@@ -36,6 +36,7 @@ export function ExerciseForm({
   const [form, setForm] = useState(() => toForm(exercise, initialName));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const flair = useSavedFlair();
 
   useEffect(() => {
     if (open) {
@@ -60,7 +61,7 @@ export function ExerciseForm({
         secondaryMuscles: parsed.data.secondaryMuscles.filter((m) => m !== parsed.data.primaryMuscle),
       };
       await saveExercise(ex);
-      toast('Oefening bewaard');
+      await flair.play();
       onSaved?.(ex);
       onClose();
     } catch (err) {
@@ -140,7 +141,7 @@ export function ExerciseForm({
           <textarea className="field mt-1 min-h-[60px]" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
         </label>
         {error && <p className="text-sm text-danger">{error}</p>}
-        <Button type="submit" variant="primary" size="lg" block loading={busy}>
+        <Button type="submit" variant="primary" size="lg" block loading={busy && !flair.saved} saved={flair.saved}>
           Opslaan
         </Button>
       </form>

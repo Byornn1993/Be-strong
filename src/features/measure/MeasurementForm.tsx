@@ -7,7 +7,7 @@ import type { Measurement, MeasurementType } from '@/lib/db/types';
 import { saveMeasurement } from '@/lib/db/repo';
 import { newId } from '@/lib/ids';
 import { dayKey, isoToTimeInput, localInputToIso } from '@/domain/dates';
-import { toast } from '@/components/ui/Toast';
+import { flash, useSavedFlair } from '@/components/ui/flair';
 
 const schema = z.object({ value: z.number().min(0).max(100000), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
 
@@ -31,6 +31,7 @@ export function MeasurementForm({
   const [note, setNote] = useState('');
   const [source, setSource] = useState<'manual' | 'device'>('manual');
   const [error, setError] = useState<string | null>(null);
+  const flair = useSavedFlair();
 
   useEffect(() => {
     if (!open) return;
@@ -49,8 +50,9 @@ export function MeasurementForm({
     e.preventDefault();
     const parsed = schema.safeParse({ value, date });
     if (!parsed.success || !type) return setError('Vul een geldige waarde en datum in.');
+    const id = measurement?.id ?? newId();
     await saveMeasurement({
-      id: measurement?.id ?? newId(),
+      id,
       typeId: type.id,
       measuredAt: localInputToIso(date, time),
       value: parsed.data.value,
@@ -60,8 +62,9 @@ export function MeasurementForm({
       serverUpdatedAt: measurement?.serverUpdatedAt ?? null,
       deletedAt: null,
     });
-    toast('Meting bewaard');
+    await flair.play();
     onClose();
+    flash(id, type.id);
   };
 
   return (
@@ -103,7 +106,7 @@ export function MeasurementForm({
           <input className="field mt-1" value={note} onChange={(e) => setNote(e.target.value)} placeholder="bv. nuchter gemeten" />
         </label>
         {error && <p className="text-sm text-danger">{error}</p>}
-        <Button type="submit" variant="primary" size="lg" block>
+        <Button type="submit" variant="primary" size="lg" block saved={flair.saved}>
           Opslaan
         </Button>
       </form>

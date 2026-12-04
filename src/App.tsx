@@ -7,6 +7,7 @@ import { Spinner } from '@/components/ui/States';
 import { UpdatePrompt } from '@/components/layout/UpdatePrompt';
 import { OpeningDb } from '@/features/auth/DbProblem';
 import { Toaster } from '@/components/ui/Toast';
+import { Milestones } from '@/components/ui/Milestone';
 
 // Lazy loading per route
 const LoginPage = lazy(() => import('@/features/auth/LoginPage'));
@@ -72,6 +73,7 @@ export default function App() {
         </Suspense>
         <UpdatePrompt />
         <Toaster />
+        <Milestones />
       </AuthProvider>
     </BrowserRouter>
   );

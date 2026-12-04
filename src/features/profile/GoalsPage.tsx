@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Sheet } from '@/components/ui/Sheet';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { NumberInput } from '@/components/ui/NumberInput';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { useExerciseMap, useExercises, useGoals, useMeasurements, useWorkouts } from '@/lib/db/hooks';
@@ -15,7 +15,7 @@ import { GOAL_LABELS, goalProgress } from '@/domain/goals';
 import { formatDate } from '@/domain/dates';
 import { formatInt } from '@/domain/format';
 import { BODYWEIGHT_TYPE_ID } from '@/data/measurementTypes';
-import { toast } from '@/components/ui/Toast';
+import { useSavedFlair } from '@/components/ui/flair';
 
 export default function GoalsPage() {
   const goals = useGoals();
@@ -26,7 +26,7 @@ export default function GoalsPage() {
   const { confirm, dialog } = useConfirm();
   const now = useMemo(() => new Date(), []);
 
-  if (!goals || !workouts || !measurements || !exercises) return <Spinner />;
+  if (!goals || !workouts || !measurements || !exercises) return <PageSkeleton />;
   const ctx = { workouts, measurements, bodyweightTypeId: BODYWEIGHT_TYPE_ID, exercises, now };
   const sorted = [...goals].sort((a, b) => Number(!!a.completedAt) - Number(!!b.completedAt));
 
@@ -110,6 +110,7 @@ function GoalFormBody({ goal, onClose, exercises }: { goal: Goal | null; onClose
   const [exerciseId, setExerciseId] = useState(goal?.exerciseId ?? '');
   const [deadline, setDeadline] = useState(goal?.deadline ?? '');
   const [error, setError] = useState<string | null>(null);
+  const flair = useSavedFlair();
   const needsExercise = kind === 'exercise_weight' || kind === 'exercise_reps';
 
   const submit = async (e: FormEvent) => {
@@ -129,7 +130,7 @@ function GoalFormBody({ goal, onClose, exercises }: { goal: Goal | null; onClose
       serverUpdatedAt: goal?.serverUpdatedAt ?? null,
       deletedAt: null,
     });
-    toast('Doel bewaard');
+    await flair.play();
     onClose();
   };
 
@@ -179,7 +180,7 @@ function GoalFormBody({ goal, onClose, exercises }: { goal: Goal | null; onClose
         <input type="date" className="field mt-1" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
       </label>
       {error && <p className="text-sm text-danger">{error}</p>}
-      <Button type="submit" variant="primary" size="lg" block>
+      <Button type="submit" variant="primary" size="lg" block saved={flair.saved}>
         Opslaan
       </Button>
     </form>

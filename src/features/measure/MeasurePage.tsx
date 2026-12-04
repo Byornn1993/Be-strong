@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/States';
 import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
 import { deleteMeasurement, saveMeasurement, saveMeasurementType } from '@/lib/db/repo';
 import { PencilButton, TrashButton } from '@/components/ui/HandIcons';
+import { flash, useFlashIds, useSavedFlair } from '@/components/ui/flair';
 import { requireUserId } from '@/lib/db/session';
 import { newId } from '@/lib/ids';
 import type { Measurement, MeasurementKind, MeasurementType } from '@/lib/db/types';
@@ -41,6 +42,7 @@ export default function MeasurePage() {
   const [binPlay, setBinPlay] = useState(0);
   const [editing, setEditing] = useState<Measurement | null>(null);
   const [addFor, setAddFor] = useState<string | undefined>(undefined);
+  const flashed = useFlashIds();
 
   if (!types || !all) return <Spinner />;
 
@@ -127,7 +129,7 @@ export default function MeasurePage() {
           );
           if (!mode)
             return (
-              <Link key={t.id} to={`/measure/${t.id}`} className="card block p-4 transition hover:border-accent/40">
+              <Link key={t.id} to={`/measure/${t.id}`} className={`card block p-4 transition hover:border-accent/40${flashed.includes(t.id) ? ' anim-flash' : ''}`}>
                 {body}
               </Link>
             );
@@ -168,6 +170,7 @@ function NewTypeSheet({ open, onClose, count }: { open: boolean; onClose: () => 
   const [name, setName] = useState('');
   const [unit, setUnit] = useState('cm');
   const [kind, setKind] = useState<MeasurementKind>('length');
+  const flair = useSavedFlair();
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !unit.trim()) return;
@@ -183,9 +186,10 @@ function NewTypeSheet({ open, onClose, count }: { open: boolean; onClose: () => 
       deletedAt: null,
     };
     await saveMeasurementType(t);
-    toast('Meettype toegevoegd');
+    await flair.play();
     setName('');
     onClose();
+    flash(t.id);
   };
   return (
     <Sheet open={open} onClose={onClose} title="Eigen meting">
@@ -209,7 +213,7 @@ function NewTypeSheet({ open, onClose, count }: { open: boolean; onClose: () => 
             </select>
           </label>
         </div>
-        <Button type="submit" variant="primary" size="lg" block>
+        <Button type="submit" variant="primary" size="lg" block saved={flair.saved}>
           Toevoegen
         </Button>
       </form>

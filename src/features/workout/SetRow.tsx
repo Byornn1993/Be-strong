@@ -85,7 +85,7 @@ export function SetRow({
         onClick={onToggle}
         aria-pressed={done}
         aria-label={done ? 'Set niet meer afgevinkt' : 'Set afvinken'}
-        className={`tap flex h-11 items-center justify-center rounded-lg transition ${done ? 'anim-pop bg-pos text-bg' : 'border border-line bg-input text-faint hover:border-accent hover:text-text'}`}
+        className={`tap flex h-11 items-center justify-center rounded-lg transition ${done ? 'anim-check bg-pos text-bg' : 'border border-line bg-input text-faint hover:border-accent hover:text-text'}`}
       >
         <Check size={20} strokeWidth={3} />
       </button>
