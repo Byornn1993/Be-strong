@@ -81,4 +81,4 @@ Wat er gebouwd en aangepast is, in gewone taal. Nieuwste onderaan. Commitcodes t
 - Bevestiging: Opslaan (meting, eigen meting, oefening, doel) wordt kort een gouden vinkje "Bewaard" en daarna licht de kaart/regel goud op (`src/components/ui/flair.ts`, `Button saved`); set afvinken veert in met een gouden ring; na het afronden van een workout een gouden pilletje "✦ Workout klaar ✦" (met aantal PR's) (34fdb41).
 - Skeletons: pagina's tonen tijdens het laden de vorm van het scherm met een zachte glans (`PageSkeleton`), lijstjes binnen een pagina een rij-skelet; spinners met tekst (inloggen, database) blijven (6dbbecf).
 - Getest: typecheck, lint (0 fouten), 71 tests, build. Niet op de iPhone getest.
-
+- Bij 'beperk beweging' geeft Opslaan een gewone melding "Bewaard" in plaats van het gouden vinkje (52cdfba).
