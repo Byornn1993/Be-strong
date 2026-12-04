@@ -26,6 +26,7 @@
   --faint: #a89f8c;
   --champ: #dcc9a6;
   --accent: #b08d57;
+  --accent-text: #d4b47f;
   --accent-fg: #101418;
   --accent-soft: rgba(176, 141, 87, 0.18);
   --pos: #8dbf98;
@@ -78,6 +79,7 @@
   --faint: #7a6e5e;
   --champ: #b08d57;
   --accent: #8e6e3e;
+  --accent-text: #8e6e3e;
   --accent-fg: #fbf6ee;
   --accent-soft: #f1e7d4;
   --pos: #4e7f5a;
@@ -117,6 +119,7 @@
     --faint: #7a6e5e;
     --champ: #b08d57;
     --accent: #8e6e3e;
+    --accent-text: #8e6e3e;
     --accent-fg: #fbf6ee;
     --accent-soft: #f1e7d4;
     --pos: #4e7f5a;
@@ -163,8 +166,14 @@ body::before {
   background-image: var(--bg-glow);
 }
 
+/* Premium-bundel: Inter met optische maat (kleine tekst opener, grote titels strakker) */
+html {
+  font-optical-sizing: auto;
+}
+
 body {
   margin: 0;
+  font-variant-numeric: tabular-nums;
   background: transparent;
   color: var(--fg);
   font-family: var(--font-body);
@@ -218,17 +227,31 @@ input[type='number']::-webkit-outer-spin-button {
   .tap {
     @apply min-h-[44px] min-w-[44px];
   }
+  /* Premium-bundel 1 · typografie (4/12, zelfde waarden als Aurum v71): sectiekopje klein, goud, ruime letterafstand */
   .label {
-    @apply text-xs font-semibold uppercase text-muted;
-    letter-spacing: 0.07em;
+    @apply uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-text);
   }
+  /* Paginatitel 28 (gsm) / 30 (vanaf zijbalk), krappe letterafstand */
   .h1 {
-    @apply text-[27px] font-bold;
-    letter-spacing: -0.025em;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.032em;
   }
+  @media (min-width: 900px) {
+    .h1 {
+      font-size: 30px;
+    }
+  }
+  /* Kop van een kaart of blok */
   .h2 {
-    @apply text-[15.5px] font-semibold;
-    letter-spacing: -0.01em;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.018em;
   }
   .num {
     font-variant-numeric: tabular-nums;
