@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from 'react';
+import { toast } from './Toast';
 
 // Premium-bundel 2 · bevestiging (4/12, zoals Aurum v71).
 // - useSavedFlair: de knop Opslaan wordt kort een gouden vinkje "Bewaard" (± 0,75 s), daarna gaat het verder (blad sluiten).
@@ -10,7 +11,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
 export function useSavedFlair() {
   const [saved, setSaved] = useState(false);
   const play = async () => {
-    if (reduced()) return;
+    if (reduced()) return toast('Bewaard'); // zonder animatie toch een bevestiging
     setSaved(true);
     await new Promise((r) => setTimeout(r, 750));
     setSaved(false);
