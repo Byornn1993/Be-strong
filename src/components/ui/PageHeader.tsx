@@ -4,7 +4,7 @@ import { ChevronLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { IconButton } from './Button';
 
-export function PageHeader({ title, back, actions, subtitle }: { title: ReactNode; back?: boolean | string; actions?: ReactNode; subtitle?: ReactNode }) {
+export function PageHeader({ title, back, actions, subtitle, titleActions }: { title: ReactNode; back?: boolean | string; actions?: ReactNode; subtitle?: ReactNode; titleActions?: ReactNode }) {
   const navigate = useNavigate();
   return (
     <header className="flex items-center gap-1 px-4 pb-2 pt-4 desk:px-0">
@@ -14,7 +14,14 @@ export function PageHeader({ title, back, actions, subtitle }: { title: ReactNod
         </IconButton>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="h1 truncate">{title}</h1>
+        {titleActions ? (
+          <div className="flex min-w-0 items-center gap-2">
+            <h1 className="h1 truncate">{title}</h1>
+            <span className="ml-1 flex shrink-0 items-center gap-2">{titleActions}</span>
+          </div>
+        ) : (
+          <h1 className="h1 truncate">{title}</h1>
+        )}
         {subtitle && <p className="text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-1">{actions}</div>}

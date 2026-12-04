@@ -506,3 +506,43 @@ html { touch-action: manipulation; }
   body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   input, textarea, select, [contenteditable], [contenteditable] *, .select-text, .select-text * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 }
+
+/* Handgetekende knopjes (4/12, Bjorns keuze na voorbeeld): potloodje + vuilbakje naast "Metingen". Maat zoals Aurum (34px, icoon 18px), raakvlak 44px.
+   Alleen rotate/translate (geen scale): zie de opmerking over de wazige kop op iPhone hierboven. */
+.hd-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border:1px solid var(--card-line);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.hd-btn::before{content:'';position:absolute;inset:-5px}
+.hd-btn:hover{color:var(--fg);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.hd-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.hd-trash.on{background:var(--neg);border-color:var(--neg)}
+.hd-ic{overflow:visible}
+.hd-ic .hd-pb,.hd-ic .hd-lid,.hd-ic .hd-can,.hd-ic .hd-ball,.hd-ic .hd-fly{transform-box:view-box}
+.hd-pen .hd-pb{transform-origin:10.5px 40px}
+.hd-pen .hd-ink{stroke-dasharray:40;stroke-dashoffset:40;opacity:0;color:var(--champ)}
+.hd-pencil:hover .hd-pb{animation:hdWig .6s ease-in-out}
+.hd-pencil.write .hd-pb{animation:hdWrite .9s ease-in-out}
+.hd-pencil.write .hd-ink{animation:hdInk .9s ease-in-out forwards}
+.hd-pencil.on .hd-pb{animation:hdLoop 2.4s ease-in-out infinite}
+.hd-pencil.on .hd-ink{color:currentColor;animation:hdInkLoop 2.4s ease-in-out infinite}
+@keyframes hdWig{30%{transform:rotate(-9deg)}65%{transform:rotate(6deg)}}
+@keyframes hdWrite{15%{transform:translate(-2px,2px) rotate(-6deg)}35%{transform:translate(4px,0) rotate(4deg)}55%{transform:translate(9px,2px) rotate(-5deg)}75%{transform:translate(14px,0) rotate(3deg)}}
+@keyframes hdInk{0%{stroke-dashoffset:40;opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes hdLoop{20%{transform:translate(3px,1px) rotate(-5deg)}40%{transform:translate(7px,0) rotate(3deg)}60%{transform:translate(11px,1px) rotate(-4deg)}80%{transform:translate(2px,0) rotate(1deg)}}
+@keyframes hdInkLoop{0%{stroke-dashoffset:40;opacity:.9}60%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
+.hd-bin .hd-lid{transform-origin:9px 18px}
+.hd-bin .hd-can{transform-origin:24px 43px}
+.hd-bin .hd-ball,.hd-bin .hd-fume,.hd-bin .hd-fly{opacity:0}
+.hd-trash:hover .hd-fly,.hd-trash.on .hd-fly{opacity:1}
+.hd-bin .hd-f1{animation:hdBuzz1 .9s linear infinite}
+.hd-bin .hd-f2{animation:hdBuzz2 1.2s linear infinite}
+@keyframes hdBuzz1{0%,100%{transform:translate(40px,4px)}25%{transform:translate(45px,1px)}50%{transform:translate(48px,7px)}75%{transform:translate(42px,9px)}}
+@keyframes hdBuzz2{0%,100%{transform:translate(32px,0)}33%{transform:translate(28px,-4px)}66%{transform:translate(35px,-5px)}}
+.hd-trash:hover .hd-lid{animation:hdPeek .8s ease-in-out}
+.hd-trash.toss .hd-lid{animation:hdToss 1.2s cubic-bezier(.5,0,.3,1)}
+.hd-trash.toss .hd-ball{animation:hdDrop 1.2s cubic-bezier(.55,0,.8,.4)}
+.hd-trash.toss .hd-can{animation:hdShake 1.2s ease-in-out}
+.hd-trash.toss .hd-fume{animation:hdFume 1.3s ease-out .8s}
+@keyframes hdPeek{30%{transform:rotate(-20deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(-14deg)}}
+@keyframes hdToss{0%{transform:none}22%,50%{transform:rotate(-55deg)}66%{transform:rotate(5deg)}76%{transform:rotate(-3deg)}86%,100%{transform:none}}
+@keyframes hdDrop{0%,18%{opacity:0;transform:translate(46px,-8px)}26%{opacity:1;transform:translate(41px,-5px) rotate(90deg)}55%{opacity:1;transform:translate(25px,26px) rotate(320deg)}58%,100%{opacity:0;transform:translate(25px,28px)}}
+@keyframes hdShake{0%,64%,100%{transform:none}72%{transform:rotate(-7deg)}80%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}}
+@keyframes hdFume{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-5px)}}

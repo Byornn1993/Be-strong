@@ -7,10 +7,11 @@ import { Button } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { Spinner } from '@/components/ui/States';
 import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
-import { saveMeasurementType } from '@/lib/db/repo';
+import { deleteMeasurement, saveMeasurement, saveMeasurementType } from '@/lib/db/repo';
+import { PencilButton, TrashButton } from '@/components/ui/HandIcons';
 import { requireUserId } from '@/lib/db/session';
 import { newId } from '@/lib/ids';
-import type { MeasurementKind, MeasurementType } from '@/lib/db/types';
+import type { Measurement, MeasurementKind, MeasurementType } from '@/lib/db/types';
 import { summarizeMeasurements } from '@/domain/measurements';
 import { formatNumber } from '@/domain/format';
 import { formatDate } from '@/domain/dates';
@@ -34,13 +35,55 @@ export default function MeasurePage() {
   const all = useMeasurements();
   const [adding, setAdding] = useState(false);
   const [newType, setNewType] = useState(false);
+  // 4/12: één potloodje en één vuilbakje naast de titel (master). Aan = tik op een kaart om de laatste meting aan te passen / weg te gooien.
+  const [mode, setMode] = useState<'edit' | 'delete' | null>(null);
+  const [penPlay, setPenPlay] = useState(0);
+  const [binPlay, setBinPlay] = useState(0);
+  const [editing, setEditing] = useState<Measurement | null>(null);
+  const [addFor, setAddFor] = useState<string | undefined>(undefined);
 
   if (!types || !all) return <Spinner />;
+
+  const togglePen = () => {
+    if (mode === 'edit') return setMode(null);
+    setPenPlay((n) => n + 1);
+    setMode('edit');
+  };
+  const toggleBin = () => setMode(mode === 'delete' ? null : 'delete');
+
+  const onCard = async (t: MeasurementType, current: Measurement | null) => {
+    if (mode === 'edit') {
+      if (current) {
+        setEditing(current);
+      } else {
+        setAddFor(t.id);
+        setAdding(true);
+      }
+      return;
+    }
+    if (mode === 'delete' && current) {
+      setBinPlay((n) => n + 1);
+      await deleteMeasurement(current.id);
+      toast(`${t.name}: ${formatNumber(current.value)} ${current.unit} verwijderd`, {
+        label: 'Ongedaan maken',
+        onClick: () => void saveMeasurement({ ...current, deletedAt: null }),
+      });
+    }
+  };
+
+  const hint = mode === 'edit' ? 'Tik op een meting om de laatste waarde aan te passen.' : mode === 'delete' ? 'Tik op een meting om de laatste waarde te verwijderen.' : undefined;
 
   return (
     <div>
       <PageHeader
         title="Metingen"
+        subtitle={hint}
+        titleActions={
+          <>
+            <PencilButton label={mode === 'edit' ? 'Klaar met aanpassen' : 'Metingen aanpassen'} on={mode === 'edit'} onClick={togglePen} playKey={penPlay} />
+            <TrashButton label={mode === 'delete' ? 'Klaar met verwijderen' : 'Metingen verwijderen'} on={mode === 'delete'} onClick={toggleBin} playKey={binPlay} />
+          </>
+        }
         actions={
           <Button size="sm" variant="primary" icon={<Plus size={16} />} onClick={() => setAdding(true)}>
             Meting
@@ -51,11 +94,17 @@ export default function MeasurePage() {
         {types.map((t) => {
           const s = summarizeMeasurements(t, all);
           const series = all.filter((m) => m.typeId === t.id).slice(-12);
-          return (
-            <Link key={t.id} to={`/measure/${t.id}`} className="card block p-4 transition hover:border-accent/40">
+          const body = (
+            <>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">{t.name}</p>
-                <ChevronRight size={18} className="text-faint" />
+                {mode === 'edit' ? (
+                  <span className="text-xs font-medium text-accent">{s.current ? 'Aanpassen' : 'Toevoegen'}</span>
+                ) : mode === 'delete' ? (
+                  s.current && <span className="text-xs font-medium text-danger">Verwijderen</span>
+                ) : (
+                  <ChevronRight size={18} className="text-faint" />
+                )}
               </div>
               {s.current ? (
                 <div className="mt-1 flex items-end justify-between gap-3">
@@ -74,14 +123,42 @@ export default function MeasurePage() {
               ) : (
                 <p className="mt-2 text-sm text-faint">Nog geen meting</p>
               )}
-            </Link>
+            </>
+          );
+          if (!mode)
+            return (
+              <Link key={t.id} to={`/measure/${t.id}`} className="card block p-4 transition hover:border-accent/40">
+                {body}
+              </Link>
+            );
+          const off = mode === 'delete' && !s.current;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              disabled={off}
+              onClick={() => void onCard(t, s.current)}
+              className={`card block w-full p-4 text-left transition ${off ? 'opacity-50' : mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
+            >
+              {body}
+            </button>
           );
         })}
         <button type="button" onClick={() => setNewType(true)} className="card flex min-h-[96px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
           <Plus size={16} /> Eigen meting toevoegen
         </button>
       </div>
-      <MeasurementForm open={adding} onClose={() => setAdding(false)} types={types} />
+      <MeasurementForm
+        open={adding || !!editing}
+        onClose={() => {
+          setAdding(false);
+          setEditing(null);
+          setAddFor(undefined);
+        }}
+        types={types}
+        initialTypeId={editing?.typeId ?? addFor}
+        measurement={editing ?? undefined}
+      />
       <NewTypeSheet open={newType} onClose={() => setNewType(false)} count={types.length} />
     </div>
   );
