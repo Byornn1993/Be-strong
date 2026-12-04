@@ -17,6 +17,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
+**4/12 – premium-bundel** (zie `../PREMIUM-BUNDEL.md`): typografie, bevestiging (gouden vinkje bij Opslaan, oplichten, set afvinken met ring, mijlpaal-pilletje na een workout) en skeletons gebouwd. Hulpjes: `src/components/ui/flair.ts` (useSavedFlair, flash, milestone), `Milestone.tsx`, `PageSkeleton`/`ListSkeleton` in `States.tsx`. Getest: typecheck, lint, tests, build. Niet op de iPhone getest.
+
 **4/12 – Metingen: getekend potloodje + vuilbakje naast de titel** (Bjorns keuze na voorbeeld): één master-potloodje (tik op een kaart = laatste meting aanpassen) en één master-vuilbakje (tik op een kaart = laatste meting weg, met Ongedaan maken). Code: `src/components/ui/HandIcons.tsx` + CSS `hd-*` in `index.css`. Getest: typecheck, lint, tests, build. Niet op de iPhone getest.
 
 **3/12 – opstartscherm hapert niet meer op de laptop (Bjorns melding, alle 4 de apps):** (1) `index.html`: zolang het opstartscherm alles bedekt, wordt `#root` niet getekend (`body:has(> #splash:not(.out)) > :not(#splash) { visibility: hidden; }`); (2) `src/main.tsx`: React wordt pas gestart als de animatie klaar is (`splashWait()`, ±1,95 s; het opstartscherm blijft toch tot 3,69 s). Getest: typecheck, lint, tests en build groen; opstartscherm en daarna de app verschijnen. Niet op de iPhone/laptop getest.
