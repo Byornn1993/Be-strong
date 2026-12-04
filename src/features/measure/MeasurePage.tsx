@@ -5,7 +5,7 @@ import { Sparkline } from '@/components/charts';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
-import { Spinner } from '@/components/ui/States';
+import { PageSkeleton } from '@/components/ui/States';
 import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
 import { deleteMeasurement, saveMeasurement, saveMeasurementType } from '@/lib/db/repo';
 import { PencilButton, TrashButton } from '@/components/ui/HandIcons';
@@ -44,7 +44,7 @@ export default function MeasurePage() {
   const [addFor, setAddFor] = useState<string | undefined>(undefined);
   const flashed = useFlashIds();
 
-  if (!types || !all) return <Spinner />;
+  if (!types || !all) return <PageSkeleton />;
 
   const togglePen = () => {
     if (mode === 'edit') return setMode(null);

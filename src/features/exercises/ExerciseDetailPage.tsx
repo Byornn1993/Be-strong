@@ -4,7 +4,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { PageHeader, Tabs } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { ExerciseAvatar } from '@/components/ExerciseAvatar';
 import { TrendChart } from '@/components/charts';
@@ -36,7 +36,7 @@ export default function ExerciseDetailPage() {
     [workouts, ex],
   );
 
-  if (ex === undefined || !workouts) return <Spinner />;
+  if (ex === undefined || !workouts) return <PageSkeleton />;
   if (!ex) return <EmptyState title="Oefening niet gevonden" />;
 
   const remove = async () => {

@@ -3,7 +3,7 @@ import { FileUp } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { Card, Stat } from '@/components/ui/Card';
-import { Spinner } from '@/components/ui/States';
+import { PageSkeleton } from '@/components/ui/States';
 import { useExercises } from '@/lib/db/hooks';
 import { importWorkouts } from '@/lib/db/repo';
 import { requireUserId } from '@/lib/db/session';
@@ -22,7 +22,7 @@ export default function ImportStrongPage() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
 
-  if (!library) return <Spinner />;
+  if (!library) return <PageSkeleton />;
 
   const onFile = async (file: File | undefined) => {
     setResult(null);

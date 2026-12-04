@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { PageHeader, Tabs } from '@/components/ui/PageHeader';
 import { Card, CardHeader, Stat } from '@/components/ui/Card';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { BarsChart, TrendChart } from '@/components/charts';
 import { useExerciseMap, useWorkouts } from '@/lib/db/hooks';
 import { MUSCLES, type Muscle, type Workout } from '@/lib/db/types';
@@ -68,7 +68,7 @@ export default function StatsPage() {
 
   const evolution = useMemo(() => (workouts && exerciseId ? exerciseSessions(workouts, exerciseId).reverse() : []), [workouts, exerciseId]);
 
-  if (!workouts || !exercises) return <Spinner />;
+  if (!workouts || !exercises) return <PageSkeleton />;
   if (workouts.length === 0) return <EmptyState title="Nog geen statistieken" text="Na je eerste workout verschijnen hier je cijfers." />;
 
   return (

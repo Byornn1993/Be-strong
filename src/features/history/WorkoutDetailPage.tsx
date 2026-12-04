@@ -4,7 +4,7 @@ import { CheckCircle2, Copy, Pencil, Plus, Trash2, Trophy, X } from 'lucide-reac
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card, Stat } from '@/components/ui/Card';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { DurationInput, NumberInput } from '@/components/ui/NumberInput';
 import { useWorkout, useWorkouts } from '@/lib/db/hooks';
@@ -31,7 +31,7 @@ export default function WorkoutDetailPage() {
 
   const prs = useMemo(() => (w && all ? detectNewPrs(w, all) : []), [w, all]);
 
-  if (w === undefined || !all) return <Spinner />;
+  if (w === undefined || !all) return <PageSkeleton />;
   if (!w || w.deletedAt) return <EmptyState title="Workout niet gevonden" action={<Button onClick={() => navigate('/history')}>Naar geschiedenis</Button>} />;
 
   const remove = async () => {

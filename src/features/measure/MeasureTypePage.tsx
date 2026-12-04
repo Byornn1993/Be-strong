@@ -4,7 +4,7 @@ import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { PageHeader, Tabs } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Card, Stat } from '@/components/ui/Card';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { TrendChart } from '@/components/charts';
 import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
@@ -33,7 +33,7 @@ export default function MeasureTypePage() {
   const list = useMemo(() => (all ?? []).filter((m) => m.typeId === typeId), [all, typeId]);
   const shown = useMemo(() => inPeriod(list, period, now), [list, period, now]);
 
-  if (!types || !all) return <Spinner />;
+  if (!types || !all) return <PageSkeleton />;
   if (!type) return <EmptyState title="Meting niet gevonden" />;
   const s = summarizeMeasurements(type, all);
 

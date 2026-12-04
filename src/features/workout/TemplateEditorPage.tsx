@@ -4,7 +4,7 @@ import { Link2, Minus, Plus, Trash2 } from 'lucide-react';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { DurationInput, NumberInput } from '@/components/ui/NumberInput';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { SortableList } from '@/components/SortableList';
 import { ExercisePicker } from '@/features/exercises/ExercisePicker';
 import { useExerciseMap, useTemplate, useTemplates } from '@/lib/db/hooks';
@@ -59,9 +59,9 @@ export default function TemplateEditorPage() {
     else if (existing) setT(structuredClone(existing));
   }, [isNew, existing, all, t]);
 
-  if (!isNew && existing === undefined) return <Spinner />;
+  if (!isNew && existing === undefined) return <PageSkeleton />;
   if (!isNew && (existing === null || existing?.deletedAt)) return <EmptyState title="Template niet gevonden" />;
-  if (!t || !exercises) return <Spinner />;
+  if (!t || !exercises) return <PageSkeleton />;
 
   const patchEx = (teId: string, fn: (te: TemplateExercise) => TemplateExercise) => setT({ ...t, exercises: t.exercises.map((x) => (x.id === teId ? fn(x) : x)) });
 

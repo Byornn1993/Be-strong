@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Dumbbell, History, Plus, Ruler, Settings, User } from 'lucide-react';
 import { Logo } from '@/components/Logo';
-import { ErrorBoundary, Spinner } from '@/components/ui/States';
+import { ErrorBoundary, PageSkeleton } from '@/components/ui/States';
 import { ActiveWorkoutBar } from './ActiveWorkoutBar';
 import { SyncIndicator, useSyncLabel } from './SyncIndicator';
 import { useWorkoutStatus } from '@/features/workout/WorkoutProvider';
@@ -151,7 +151,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           style={{ paddingBottom: `calc(var(--nav-h) + var(--safe-bottom) + ${active ? '64px' : '16px'})` }}
         >
           <ErrorBoundary key={location.pathname}>
-            <Suspense fallback={<Spinner />}>{children ?? <Outlet />}</Suspense>
+            <Suspense fallback={<PageSkeleton />}>{children ?? <Outlet />}</Suspense>
           </ErrorBoundary>
         </main>
       </div>

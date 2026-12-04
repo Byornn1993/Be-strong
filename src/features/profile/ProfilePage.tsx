@@ -4,7 +4,7 @@ import { Dumbbell, Flame, LayoutGrid, Plus, Settings, Target, X } from 'lucide-r
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button, IconButton } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
-import { EmptyState, Spinner } from '@/components/ui/States';
+import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { SortableList } from '@/components/SortableList';
 import { useExerciseMap, useGoals, useMeasurements, useProfile, useWidgets, useWorkouts } from '@/lib/db/hooks';
 import { saveProfile, saveWidgets } from '@/lib/db/repo';
@@ -35,7 +35,7 @@ export default function ProfilePage() {
 
   const kinds = useMemo<WidgetKind[]>(() => (stored && stored.length ? stored.map((w) => w.kind) : DEFAULT_WIDGETS), [stored]);
 
-  if (!profile || !workouts || !measurements || !goals || !exercises || !stored) return <Spinner />;
+  if (!profile || !workouts || !measurements || !goals || !exercises || !stored) return <PageSkeleton />;
 
   const name = profile.displayName || session?.user.email?.split('@')[0] || 'Atleet';
   const streak = streakWeeks(workouts, now);

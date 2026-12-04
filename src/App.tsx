@@ -3,7 +3,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { WorkoutProvider } from '@/features/workout/WorkoutProvider';
 import { AppShell } from '@/components/layout/AppShell';
-import { Spinner } from '@/components/ui/States';
+import { Spinner, PageSkeleton } from '@/components/ui/States';
 import { UpdatePrompt } from '@/components/layout/UpdatePrompt';
 import { OpeningDb } from '@/features/auth/DbProblem';
 import { Toaster } from '@/components/ui/Toast';
@@ -46,7 +46,7 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <AuthProvider>
-        <Suspense fallback={<Spinner />}>
+        <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/nieuw-wachtwoord" element={<NewPasswordPage />} />

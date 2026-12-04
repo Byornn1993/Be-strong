@@ -5,7 +5,7 @@ import Dexie from 'dexie';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Spinner } from '@/components/ui/States';
+import { PageSkeleton } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { SyncIndicator } from '@/components/layout/SyncIndicator';
 import { InstallCard } from '@/components/InstallCard';
@@ -44,7 +44,7 @@ export default function SettingsPage() {
   const [seeding, setSeeding] = useState(false);
   const [notif, setNotif] = useState(typeof Notification !== 'undefined' ? Notification.permission : 'unsupported');
 
-  if (!profile || !library) return <Spinner />;
+  if (!profile || !library) return <PageSkeleton />;
 
   const importSeed = async () => {
     setSeeding(true);
