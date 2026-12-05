@@ -1,14 +1,14 @@
 # HANDOVER: Be Strong
 
 > **Naam vanaf 28/11/2026: Athanor** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Be Strong.
-> 28/11: ook het inlogscherm (titel "Athanor", wachtwoord-tip) en de meta-omschrijving in `index.html` gebruiken de nieuwe naam. "Stronger than yesterday." blijft als slogan. InstallCard noemt bewust nog het oude Be Strong-icoon. Pushen: `Push Athanor.cmd`.
+> 28/11: ook het inlogscherm (titel "Athanor", wachtwoord-tip) en de meta-omschrijving in `index.html` gebruiken de nieuwe naam. "Stronger than yesterday." blijft als slogan. InstallCard noemt bewust nog het oude Be Strong-icoon. Pushen: Claude pusht zelf na testen (reserve: `Push Athanor.cmd`).
 
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
 - **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Be strong`
 - **Live app:** https://byornn1993.github.io/Be-strong/
 - **Code:** https://github.com/Byornn1993/Be-strong (publiek, branch `main`)
-- **Laatst bijgewerkt:** 21 november 2026
+- **Laatst bijgewerkt:** 5 december 2026
 
 ---
 
@@ -17,36 +17,8 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**5/12 – opstartscherm 3x per dag (Bjorns keuze, alle 4 de apps):** volledige opstartanimatie (3,69 s) nog maar **3x per dag**: de eerste keer 's morgens (5–12u), 's middags (12–18u) en 's avonds (18–5u; na middernacht telt nog als de avond ervoor). Anders **kort**: klasse `.kort` op `#splash` (eindbeeld meteen, zonder beweging en zonder laadbalkje), weg zodra de app klaar is, minstens 0,6 s (+0,4 s vervagen). Bijgehouden per toestel in localStorage `mo-splash-athanor` (bv. `2026-12-5-middag`); elke app heeft een eigen sleutel omdat de vier apps hetzelfde webadres-domein delen. `?seizoen=...` toont altijd de volledige versie. Logica getest met een script (08u, 13u, 20u, 03u: eerste keer vol, tweede keer kort). Nog op de iPhone en laptop te bekijken. `index.html` (snippet + `.kort`-stijl + min 600) en `src/main.tsx` (`splashWait()` = 0 bij `.kort`). Gepusht (3efb918), CI + Deploy geslaagd.
+**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Nog niet op de iPhone bevestigd: premium-bundel en Metingen-icoontjes (4/12), opstartscherm 3x per dag (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 
-**4/12 – premium-bundel** (zie `../PREMIUM-BUNDEL.md`): typografie, bevestiging (gouden vinkje bij Opslaan, oplichten, set afvinken met ring, mijlpaal-pilletje na een workout) en skeletons gebouwd. Hulpjes: `src/components/ui/flair.ts` (useSavedFlair, flash, milestone), `Milestone.tsx`, `PageSkeleton`/`ListSkeleton` in `States.tsx`. Getest: typecheck, lint, tests, build. Niet op de iPhone getest.
-
-**4/12 – Metingen: getekend potloodje + vuilbakje naast de titel** (Bjorns keuze na voorbeeld): één master-potloodje (tik op een kaart = laatste meting aanpassen) en één master-vuilbakje (tik op een kaart = laatste meting weg, met Ongedaan maken). Code: `src/components/ui/HandIcons.tsx` + CSS `hd-*` in `index.css`. Getest: typecheck, lint, tests, build. Niet op de iPhone getest.
-
-**3/12 – opstartscherm hapert niet meer op de laptop (Bjorns melding, alle 4 de apps):** (1) `index.html`: zolang het opstartscherm alles bedekt, wordt `#root` niet getekend (`body:has(> #splash:not(.out)) > :not(#splash) { visibility: hidden; }`); (2) `src/main.tsx`: React wordt pas gestart als de animatie klaar is (`splashWait()`, ±1,95 s; het opstartscherm blijft toch tot 3,69 s). Getest: typecheck, lint, tests en build groen; opstartscherm en daarna de app verschijnen. Niet op de iPhone/laptop getest.
-
-**3/12 (later):** herfst **terug naar het originele design** (Bjorns keuze 3/12: minder blaadjes vond hij mooier): beelden overdag = origineel, nacht = origineel maar even licht als de andere seizoenen (zelfde lichtere nachtlaag, toegepast op de originele beelden). Winter A en lichtere nacht in alle seizoenen blijven. Bewaarplek nu `splash-seizoen-3` (oude worden opgeruimd), zodat toestellen die de herfst al ophaalden het origineel terugkrijgen. Typecheck en lint geslaagd.
-
-**3/12:** nieuwe opstartbeelden (Bjorns keuze 3/12 na voorbeelden in `Design apps/`): **nacht duidelijk lichter in alle seizoenen** (de vermenigvuldig-laag `nightOv` 45 % naar wit gemengd; lucht, maan en sterren blijven donker), **herfst**: 22 extra vallende bladeren gelijkmatig verspreid (dubbel zoveel als voorheen, ook onder het logo; logovlak blijft vrij) + hoopjes blad onder de bomen + dichter bladertapijt vooraan, **winter**: meer sneeuw in drie lagen + sneeuwkristallen + fijne sneeuwspikkels op de grond. Lente- en zomerbeelden overdag ongewijzigd. Bron gsm: `Design apps/ordo-opstartscherm-seizoenen.html` + `Design apps/seizoen-details.py` (`python seizoen-details.py 0.45`, variant A); laptop: bestaande beelden bewerkt (nacht: per lijn gedeeld door de oude en vermenigvuldigd met de lichtere laag; herfst/winter: extra laag erbovenop). Zelfde beelden in alle vier de apps. Bewaarplek opstartbeelden hernoemd naar **`splash-seizoen-2`** zodat toestellen de nieuwe beelden één keer opnieuw ophalen; oude `splash-seizoen` wordt opgeruimd. Niet op een echte iPhone getest. (`vite.config.ts` cacheName, opruimen in `src/main.tsx`.) Typecheck en lint geslaagd.
-
-**2/12: toetsenbord sluit na elke actie (Bjorns vraag 2/12, zoals Ordo lists-v79):** op aanraakschermen gaat na een klik op iets dat geen tekst-/keuzeveld is, na het versturen van een formulier en na Enter in een tekstveld de focus weg (`blur` in `setTimeout(0)`, dus ná de eigen code), zodat het iPhone-toetsenbord sluit. In een ander tekstveld tikken laat het open. Laptop ongewijzigd. Code: `src/lib/closeKeyboard.ts`, geïmporteerd in `src/main.tsx`. Let op tijdens een workout: na een knop (bv. set afvinken, +) sluit het toetsenbord ook. typecheck, lint (geen nieuwe meldingen), tests en build slagen in een losse kopie (de cardio-migratietest faalt daar alleen omdat die kopie geen git-geschiedenis heeft).
-
-**2/12: geen iPhone-functies meer bij vasthouden (Bjorns vraag 2/12, zoals Ordo lists-v77):** viewport `maximum-scale=1` (geen automatisch inzoomen; knijpen kan op iOS nog), `html { touch-action: manipulation }` (geen dubbeltik-zoom), en op aanraakschermen (`pointer: coarse`) `user-select: none` + `-webkit-touch-callout: none` op alles behalve invoervelden, `[contenteditable]` en `.select-text` (geen blauwe tekstselectie, vergrootglas of iOS-menu bij lang indrukken/slepen). Wil je ergens tekst kopieerbaar houden: class `select-text`. CSS onderaan `src/index.css`. Productiebuild (vite) getest in een losse Linux-kopie: slaagt, regels staan in de CSS. Niet op een echte iPhone getest.
-
-**2/12: opstartscherm per seizoen (Bjorns vraag):** opstartscherm met een **landschap dat het seizoen volgt** (zelfde beelden als Ordo lists-v74): lente vanaf 20/3, zomer vanaf 21/6, herfst vanaf 23/9, winter vanaf 21/12. Een klein script direct na `#splash` zet vóór het eerste beeld `.s-<seizoen>` (klok van het toestel) en `.day` bij licht thema (sleutel `bestrong-theme`); nachtbeeld bij donker. Gsm rechtop = `bg-dag.jpg`/`bg-nacht.jpg` (1290×2796), liggend/laptop = `bg-laptop-dag.jpg`/`bg-laptop-nacht.jpg` (2880×1800), in `public/splash/<seizoen>/`. Tekst crème met zachte schaduw. Opstartscherm blijft nu **3,69 s** (was ± 2,3 s). Testen: `?seizoen=lente|zomer|herfst|winter` achter het adres. CSS-paden met `%BASE_URL%` (Vite vult `/Be-strong/` in). `vite.config.ts`: runtimeCaching `splash-seizoen` (CacheFirst) bewaart de beelden bij eerste gebruik; niet in de precache (± 4,7 MB). `vite build` met BASE_PATH getest. Getest in Chromium (393×852 touch en 1440×900, licht en donker, 4 seizoenen + datum van vandaag = herfst): juiste achtergrond, geen JS-fouten van het opstartscherm. Niet op een echte iPhone getest. iOS-opstartbeelden (heel even vóór de pagina laadt) zijn ongewijzigd.
-
-
-- **30/11 opstartscherm** (`index.html`: `#splash` + inline CSS en script, zelfde stijl als Ordo): halter-animatie, ten vroegste weg na ± 2,3 s, zodra `#root` iets bevat. Na push: op de iPhone bekijken.
-
-**30/11: themaknop-animatie zonder scale():** geen scale()-animaties meer in het thema-icoon (Bjorns screenshot: titel en knop bovenaan wazig op de iPhone; waarschijnlijk tekende Safari de kop op de laagste schaal van de animatie). Stralen krimpen nu via `stroke-dasharray` (8 losse stralen met `pathLength="1"`, getekend van binnen naar buiten), sterretjes groeien via `stroke-width` en draaien; maan blijft wiegen (alleen rotatie). Nog te bevestigen op de iPhone.
-
-**30/11: geanimeerde themaknop rechtsboven** (zelfde als Ordo lists-v51): nieuw `src/components/ThemeGlyph.tsx` (inline SVG met `.th-ry`/`.th-mn`/`.th-st`), gebruikt in `ThemeIconButton`; CSS `.th-anim` onderaan `src/index.css`; stil bij "minder beweging". Typecheck en build groen, unit-tests groen (alleen `tests/rls/cardioMigration` faalt in de VM omdat die de echte database nodig heeft).
-
-**30/11: knop "Superset aan/uit" gerepareerd** (Bjorns melding: werkte niet). Oorzaak: bij de laatste oefening van een superset koppelde de knop de *volgende* oefening erbij in plaats van de oefening los te maken (en bij de allerlaatste oefening was hij uitgeschakeld). Nu: in een superset heet de knop **Uit superset halen** en haalt hij precies die oefening eruit (`removeFromSuperset` + `normalizeSupersets` in `src/features/workout/logic.ts`: groepen blijven aaneengesloten en hebben minstens 2 oefeningen); niet in een superset = **Superset met volgende** zoals voordien. Tests: `tests/unit/superset.test.ts` (5), typecheck + eslint groen. Template-editor ongewijzigd.
-
-**29/11: schuivende pagina's** bij het wisselen via het menu (onder- en zijbalk), zoals Aurum v68/Ordo lists-v30. `useSlideNav()` in `src/components/layout/AppShell.tsx`: laadt de lazy pagina eerst (`PRELOAD`), dan `document.startViewTransition(() => flushSync(() => navigate(to)))`; richting volgens `SLIDE_ORDER` (menu-volgorde). Alleen `main` schuift (`view-transition-name: page`); menu, zijbalk en workoutbalk springen meteen om. Geen animatie zonder API (iOS < 18), met 'beperk beweging' of bij ctrl/cmd-klik. Typecheck + eslint groen; getest met video-opname (vite dev, nep-Supabase) op 390×844 en 1440×900.
-
-**29/11: glazen menubalk** (zoals Aurum v66/v67, Ordo lists-v29), alleen CSS onderaan `src/index.css`. Gsm rechtop: zwevende balk (12 px van de randen, radius 30, `backdrop-filter`), `--nav-h` 74 px (64 balk + 10 ruimte) zodat workoutbalk/meldingen mee opschuiven; actief = goud icoon + gloed + puntje; Start-knop 38 px rond met gouden verloop. Liggend: zwevende strook links (64 px). Laptop (≥ 900 px): `aside.app-side` zwevend glaspaneel (236 px, 16 px van de randen); Instellingen direct onder de menu-items (niet meer onderaan). Getest in headless Chromium (vite dev + nep-Supabase, lege data) op 390×844, 844×390, 1440×900, licht en donker. Nog niet op de iPhone.
 **Werkt (live, dagelijks gebruikt):**
 - Inloggen (registratie staat uit), wachtwoord vergeten.
 - Workout starten (leeg of uit template, ▶-knop = 2 tikken), sets loggen met "Vorige", afvinken (geen toetsenbord), rusttimer, pauze, supersets, set verwijderen door naar links te vegen, oefeningen verslepen (vasthouden), Finish/opslaan/weggooien.
@@ -58,12 +30,11 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - Offline werken + sync met conflictmelding; sync-problemen zichtbaar bovenaan op gsm.
 - Licht/donker thema in de Bjorn huisstijl.
 
-**Design-standaard (28/11 avond, lokaal gecommit):** Athanor volgt `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS.
+**Design-standaard (28/11, live):** Athanor volgt `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS.
 - Inhoud tot **1800 px** (was `max-w-6xl` = 1152). Geschiedenis, Oefeningen, Metingen en templates 4 per rij vanaf 1600 px.
 - **Gsm liggend** (`(orientation: landscape) and (max-height: 500px)`): de menubalk onderaan wordt een **icoonstrook links van 64 px** (namen voor schermlezers), `--nav-h` = 0, de "workout bezig"-balk schuift naast de strook. Ook op een Pro Max ≥ 900 px (daar vervangt de strook de zijbalk; Instellingen via het tandwiel op Profiel). CSS onderaan `src/index.css` (`nav.bottom-nav`, `aside.app-side`, `.app-content`, `.workout-bar`).
 - Gsm staand en laptop-navigatie ongewijzigd (390×844 pixel-identiek). Getest: `tsc`, 51 unit tests, eslint, screenshots met nepdata op 1920/1440/1280/1024/390/844, licht/donker, ook een lopende workout liggend.
 
-- **Themaknop rechtsboven (28/11, Bjorns keuze):** in de paginakop helemaal rechts een vierkant knopje (radius 12 px): zon in donker, maan in licht; één tik = licht ↔ donker (stand "automatisch" kan niet meer via de knop, een oude "auto"-keuze blijft werken tot je tikt). De oude themaknop is weg uit de zijbalk en uit Instellingen. `ThemeIconButton` in `src/components/ThemeToggle.tsx`, altijd laatst in `PageHeader`.
 **Half af / niet getest:**
 - End-to-end-tests (Playwright) bestaan maar zijn nooit gedraaid: dat vraagt een lokale Supabase met Docker.
 - De laatste wijzigingen (zoekvenster boven het iPhone-toetsenbord, cardio met tijd + stand, template-velden) zijn getest in de browser op gsm-formaat, maar nog niet bevestigd op Bjorns echte iPhone.
