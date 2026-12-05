@@ -1,7 +1,7 @@
 # HANDOVER: Be Strong
 
 > **Naam vanaf 28/11/2026: Athanor** (deel van het ecosysteem Magnum Opus). Zichtbaar in titel, beginscherm en merk; map, webadres, database en back-up-sleutels heten nog Be Strong.
-> 28/11: ook het inlogscherm (titel "Athanor", wachtwoord-tip) en de meta-omschrijving in `index.html` gebruiken de nieuwe naam. "Stronger than yesterday." blijft als slogan. InstallCard noemt bewust nog het oude Be Strong-icoon. Pushen: Claude pusht zelf na testen (reserve: `Push Athanor.cmd`).
+> 28/11: ook het inlogscherm (titel "Athanor", wachtwoord-tip) en de meta-omschrijving in `index.html` gebruiken de nieuwe naam. "Stronger than yesterday." blijft als slogan. InstallCard noemt bewust nog het oude Be Strong-icoon. Pushen: Bjorn zelf met `Push Athanor.cmd`; Claude commit alleen lokaal.
 
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
@@ -17,7 +17,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Nog niet op de iPhone bevestigd: premium-bundel en Metingen-icoontjes (4/12), opstartscherm 3x per dag (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
+**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 
 **Werkt (live, dagelijks gebruikt):**
 - Inloggen (registratie staat uit), wachtwoord vergeten.
@@ -37,7 +37,6 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 **Half af / niet getest:**
 - End-to-end-tests (Playwright) bestaan maar zijn nooit gedraaid: dat vraagt een lokale Supabase met Docker.
-- De laatste wijzigingen (zoekvenster boven het iPhone-toetsenbord, cardio met tijd + stand, template-velden) zijn getest in de browser op gsm-formaat, maar nog niet bevestigd op Bjorns echte iPhone.
 - Bestaande templates met Cycling (Indoor) kunnen nog "10" uit de oude Reps-kolom hebben; dat toont nu als Stand 10.
 
 **Nog te doen (ideeën):** zie §10.

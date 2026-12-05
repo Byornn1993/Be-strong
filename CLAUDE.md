@@ -23,6 +23,7 @@ Dit bestand wordt bij elke sessie in deze map automatisch gelezen. Houd het actu
 - Eenvoud boven slimheid: leesbare code die Bjorn later nog kan laten uitleggen. Interface-teksten in het Nederlands, oefeningnamen in het Engels (zoals Strong).
 
 ## Harde regels
+- **Pushen doet Bjorn zelf (afspraak 5/12):** Claude commit lokaal na typecheck, lint, tests en build, en zegt Bjorn dat hij `..\Push Athanor.cmd` kan dubbelklikken. Claude pusht niet zelf.
 - **Supabase-secret key, databasewachtwoord en Bjorns wachtwoorden: nooit vragen, nooit invullen.** De publishable key mag publiek.
 - **Geen productiemigratie zonder expliciet "ja" van Bjorn.** Schrijf ze apart in `supabase/migrations/`, leg uit wat ze doet, test ze op PGlite. Daarna (met zijn ok) uitvoeren via de SQL Editor in zijn Chrome (Claude in Chrome; tekst zetten met `monaco.editor.getModels()[0].setValue(...)`, resultaat controleren met een `select`).
 - **Volgorde bij migraties:**
