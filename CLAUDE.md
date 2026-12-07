@@ -3,7 +3,7 @@
 Dit bestand wordt bij elke sessie in deze map automatisch gelezen. Houd het actueel.
 
 ## Werkmap
-- Werk **altijd en alleen** in `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Be strong` (git, branch `main`). Maak of wijzig geen bestanden buiten deze map (uitzondering: tijdelijke kladbestanden in de scratchpad van de sessie).
+- Werk **altijd en alleen** in `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Athanor app` (git, branch `main`). Maak of wijzig geen bestanden buiten deze map (uitzondering: tijdelijke kladbestanden in de scratchpad van de sessie).
 - **Sla alle data van dit project in deze map op** (exports, imports, referentiebestanden, notities). Persoonlijke data hoort in de hoofdmap of in een map die in `.gitignore` staat, nooit in git.
 - De oude kopie in `C:\Users\Gebruiker\OneDrive\Documenten\Be strong` is op 21 november 2026 verwijderd (met Bjorns akkoord).
 - Nieuwe sessie zonder voorkennis? Lees eerst [HANDOVER.md](HANDOVER.md).
@@ -32,6 +32,21 @@ Dit bestand wordt bij elke sessie in deze map automatisch gelezen. Houd het actu
 - Het Supabase-project (`mngqptjikxeihmmnibio`) is **gedeeld** met Boodschappenlijst (`lists_`) en Our Network (`net_`). Raak hun tabellen/functies nooit aan; zie `SUPABASE_SHARED.md`. Bjorn Finance is een ander project: nooit aanraken.
 - Persoonlijke bestanden in de projectmap (`strong_workouts.csv`, `bjorn-finance-export*.json`, afbeeldingen, PDF's) en `.env` nooit committen. Geen e-mailadressen in code (repo is publiek).
 - Niets schrappen zonder het eerst te vragen. Geen nieuwe dependencies tenzij ze duidelijk iets oplossen.
+
+## Codekwaliteit (React + TypeScript, aanvulling op `../CLAUDE.md`)
+- **TypeScript blijft `strict`:**
+  - geen `any` en geen `@ts-ignore`;
+  - `as` alleen waar het echt niet anders kan, met een korte reden in commentaar;
+  - props en Supabase-data krijgen een expliciet `type` of `interface`.
+- **Componenten en hooks:**
+  - alleen functionele componenten met hooks;
+  - wordt een bestand dat je aanpast lang (vanaf ±200 regels), splits dan het deel waar je in werkt af in een subcomponent of `use…`-hook.
+- **Data:** geen Supabase-aanroepen in schermen. Data loopt via Dexie en de sync-laag (`src/lib/sync`) of via een hook.
+- **Styling:**
+  - Tailwind-classes in de componenten;
+  - kleuren, thema's en gedeelde klassen (`.label`, `.field`, …) alleen in `src/index.css` via CSS-variabelen;
+  - geen nieuwe losse CSS-bestanden;
+  - inline `style={{}}` alleen voor berekende waarden, zoals posities op de kaart.
 
 ## Stack en structuur
 - Vite + React 18 + TypeScript strict, Tailwind met CSS-variabelen (huisstijl goud/antraciet, licht/donker), PWA (vite-plugin-pwa, prompt-modus).

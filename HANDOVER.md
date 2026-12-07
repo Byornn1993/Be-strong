@@ -5,7 +5,7 @@
 
 Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorkennis. Lees ook [CLAUDE.md](CLAUDE.md) (werkafspraken) en [docs/LOGBOEK.md](docs/LOGBOEK.md) (alles wat er gebeurd is, per datum).
 
-- **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Be strong`
+- **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Athanor app`
 - **Live app:** https://byornn1993.github.io/Be-strong/
 - **Code:** https://github.com/Byornn1993/Be-strong (publiek, branch `main`)
 - **Laatst bijgewerkt:** 5 december 2026
