@@ -1,5 +1,5 @@
 import { memo, useState, type ReactNode } from 'react';
-import { Link2, MoreHorizontal, Plus } from 'lucide-react';
+import { Link2, MoreHorizontal, NotebookPen, Plus } from 'lucide-react';
 import type { RestTimerState, SetType, WorkoutExercise, WorkoutSet } from '@/lib/db/types';
 import { previousForIndex } from '@/domain/previous';
 import { columnsFor, SET_TYPE_LABELS } from '@/domain/exerciseTypes';
@@ -49,7 +49,7 @@ export const ExerciseBlock = memo(
           {handle}
           <div className="min-w-0 flex-1">
             {supersetLabel && (
-              <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-accent">
+              <p className="flex items-center gap-1 text-xs font-semibold text-accent">
                 <Link2 size={12} /> {supersetLabel}
               </p>
             )}
@@ -67,7 +67,7 @@ export const ExerciseBlock = memo(
         </div>
 
         <div
-          className="grid gap-1.5 px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-faint"
+          className="grid gap-1.5 px-1 pb-1 text-xs font-semibold text-faint"
           style={{ gridTemplateColumns: setRowGrid(cols.length) }}
           aria-hidden
         >
@@ -97,7 +97,7 @@ export const ExerciseBlock = memo(
                     onBadge={() => setSetMenu(s)}
                   />
                 </SwipeToDelete>
-                {s.note && <p className="px-12 pb-1 text-xs text-muted">📝 {s.note}</p>}
+                {s.note && <p className="flex items-center gap-1 px-12 pb-1 text-xs text-muted"><NotebookPen size={12} aria-hidden /> {s.note}</p>}
                 {rest && rest.afterSetId === s.id && <RestBar rest={rest} onChange={actions.onRestChange} />}
               </div>
             );

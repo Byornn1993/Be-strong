@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom';
 import { useMilestone } from './flair';
 
-// Gouden glas-pilletje in het midden ("✦ Workout klaar ✦"). Staat één keer in App, naast <Toaster />.
+// Gouden glas-pilletje in het midden ("Workout klaar"). Staat één keer in App, naast <Toaster />.
 export function Milestones() {
   const m = useMilestone();
   if (!m) return null;

@@ -60,7 +60,7 @@ export function FinishSheet({
       if (template && changed && updateTemplate) await saveTemplate(templateFromWorkout(template, active));
       clearAfterFinish();
       navigate(`/history/${w.id}?finished=1`);
-      milestone(prs.length ? `✦ Workout klaar · ${prs.length} PR${prs.length > 1 ? "'s" : ''} ✦` : '✦ Workout klaar ✦');
+      milestone(prs.length ? `Workout klaar · ${prs.length} PR${prs.length > 1 ? "'s" : ''}` : 'Workout klaar');
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy(false);
