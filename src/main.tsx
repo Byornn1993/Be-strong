@@ -16,8 +16,8 @@ function splashWait(): number {
 // Vraag persistente opslag aan, zodat de browser de lokale data (en een lopende workout) niet zomaar opruimt.
 if (navigator.storage?.persist) void navigator.storage.persist().catch(() => {});
 
-// Opstartbeelden staan sinds 3/12 in de bewaarplek "splash-seizoen-3" (herfst terug naar het origineel); oude bewaarplekken opruimen.
-if (typeof caches !== 'undefined') for (const c of ['splash-seizoen', 'splash-seizoen-2']) void caches.delete(c).catch(() => {});
+// Opstartbeelden staan sinds 7/12 in de bewaarplek "splash-seizoen-4" (opgehaald met no-cache, zoals Aurum v85); oude bewaarplekken opruimen.
+if (typeof caches !== 'undefined') for (const c of ['splash-seizoen', 'splash-seizoen-2', 'splash-seizoen-3']) void caches.delete(c).catch(() => {});
 
 // 3/12 (Bjorn: "opstartscherm hapert op de laptop"): de app pas opbouwen als het logo en de tekst klaar zijn met bewegen (±1,95 s).
 // Het opstartscherm blijft toch tot 3,69 s staan, dus je ziet niets later; zo valt het zware opbouwwerk niet in de animatie.
