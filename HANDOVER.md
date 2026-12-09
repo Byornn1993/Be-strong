@@ -17,7 +17,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**Laatste stand (9/12):** lokaal gecommit, nog te pushen: Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
+**Laatste stand (9/12):** lokaal gecommit, nog te pushen (migratie 20261209000100 staat al op productie): standaardmetingen verbergen via het vuilbakje, Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
 
 **Stand 5/12:** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 
@@ -143,7 +143,7 @@ Oefeningtypes: `weight_reps`, `bodyweight_reps`, `weighted_bodyweight`, `assiste
 Functies (RPC, met de rechten van de gebruiker): `upsert_workout`, `upsert_template`, `import_workouts`; verder `set_updated_at` (trigger) en `handle_new_user`. Soft deletes via `deleted_at`.
 
 **Migraties** (`supabase/migrations/`, allemaal uitgevoerd op productie):
-`20261023000100_schema` · `000200_standard_exercises` · `000300_rls` · `000400_rpc` · `000500_measurement_types` · `20261117000100_cardio_exercises` · `20261117000200_cardio_tijd_stand`.
+`20261023000100_schema` · `000200_standard_exercises` · `000300_rls` · `000400_rpc` · `000500_measurement_types` · `20261117000100_cardio_exercises` · `20261117000200_cardio_tijd_stand` · `20261209000100_hidden_measurement_types`.
 
 **Op het toestel:** IndexedDB-database `bestrong-<user-id>` (Dexie): kopie van alle tabellen + `outbox` (wachtrij van wijzigingen) + `conflicts` + `meta` (sync-cursors) + `active` (de lopende workout, bij elke tik bewaard). localStorage: `bestrong-auth` (sessie), `bestrong-theme`.
 

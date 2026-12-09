@@ -7,7 +7,7 @@ import { formatNumber } from '@/domain/format';
 import { formatDate } from '@/domain/dates';
 
 // Vuilbakje bij Metingen (9/12, Bjorns keuze na voorbeeld): tik op een kaart → kiezen tussen de laatste waarde
-// of de hele meting. Eigen meting = kaart + alle waarden weg; standaardmeting = alle waarden weg, de kaart blijft.
+// of de hele meting: kaart + alle waarden weg. Eigen meting = verwijderd; standaardmeting = verborgen (terug te zetten onderaan).
 
 export interface DeleteTarget {
   type: MeasurementType;
@@ -16,7 +16,6 @@ export interface DeleteTarget {
 }
 
 export function DeleteMeasurementSheet({ target, onClose, onDeleted }: { target: DeleteTarget | null; onClose: () => void; onDeleted: () => void }) {
-  const own = target?.type.userId != null;
 
   const removeLast = async () => {
     if (!target?.current) return;
@@ -36,7 +35,7 @@ export function DeleteMeasurementSheet({ target, onClose, onDeleted }: { target:
     onClose();
     onDeleted();
     const removed = await deleteMeasurementSeries(type);
-    toast(removed.type ? `Meting "${type.name}" verwijderd` : `${type.name}: alle waarden gewist`, {
+    toast(`Meting "${type.name}" verwijderd`, {
       label: 'Ongedaan maken',
       onClick: () => void restoreMeasurementSeries(removed),
     });
@@ -55,14 +54,10 @@ export function DeleteMeasurementSheet({ target, onClose, onDeleted }: { target:
               </span>
             </Button>
           )}
-          {(own || target.count > 0) && (
-            <Button variant="danger" size="lg" block className="flex-col !items-start !gap-0 py-2 text-left" onClick={() => void removeAll()}>
-              <span>{own ? `Hele meting "${target.type.name}"` : 'Alle waarden'}</span>
-              <span className="text-xs text-muted">
-                {own ? `Kaart en ${target.count === 1 ? '1 waarde' : `alle ${target.count} waarden`} verdwijnen` : `Alle ${target.count} waarden gewist, de kaart blijft staan`}
-              </span>
-            </Button>
-          )}
+          <Button variant="danger" size="lg" block className="flex-col !items-start !gap-0 py-2 text-left" onClick={() => void removeAll()}>
+            <span>Hele meting "{target.type.name}"</span>
+            <span className="text-xs text-muted">{wholeHint(target)}</span>
+          </Button>
           <Button variant="ghost" size="lg" block onClick={onClose}>
             Annuleren
           </Button>
@@ -70,4 +65,9 @@ export function DeleteMeasurementSheet({ target, onClose, onDeleted }: { target:
       )}
     </Sheet>
   );
+}
+
+function wholeHint({ type, count }: DeleteTarget): string {
+  const values = count === 0 ? 'De kaart verdwijnt' : `Kaart en ${count === 1 ? '1 waarde' : `alle ${count} waarden`} verdwijnen`;
+  return type.userId ? values : `${values}; terug te zetten onderaan Metingen`;
 }

@@ -166,16 +166,34 @@ export async function saveMeasurementType(t: MeasurementType): Promise<void> {
 /** Wat "hele meting" verwijderde, zodat "Ongedaan maken" het precies kan terugzetten. */
 export interface RemovedSeries {
   type: MeasurementType | null; // alleen gevuld bij een eigen meting (het type zelf ging mee weg)
+  hiddenTypeId: string | null; // alleen gevuld bij een standaardmeting (die werd verborgen)
   measurements: Measurement[];
 }
 
-/** Vuilbakje · hele meting (9/12): alle waarden van een type weg; bij een eigen meting ook het type zelf. */
+/** Zet een meettype op Metingen verborgen of weer zichtbaar (lijst in het profiel). Zelfde transactie als de aanroeper. */
+async function setTypeHidden(db: ReturnType<typeof getDb>, typeId: string, hidden: boolean): Promise<void> {
+  const uid = requireUserId();
+  const p = withProfileDefaults(await db.profile.get(uid), uid);
+  const rest = p.hiddenMeasurementTypes.filter((id) => id !== typeId);
+  const next: Profile = { ...p, hiddenMeasurementTypes: hidden ? [...rest, typeId] : rest };
+  await db.profile.put(next);
+  await enqueue(db, { kind: 'upsert', key: entityKey('profile', uid), table: 'profiles', row: M.profileToRemote(next) });
+}
+
+/** Verborgen meting terug op Metingen zetten. */
+export async function showMeasurementType(typeId: string): Promise<void> {
+  const db = getDb();
+  await db.transaction('rw', db.profile, db.outbox, () => setTypeHidden(db, typeId, false));
+  notifyLocalChange();
+}
+
+/** Vuilbakje · hele meting (9/12): alle waarden van een type weg; eigen meting = type verwijderd, standaardmeting = verborgen. */
 export async function deleteMeasurementSeries(t: MeasurementType): Promise<RemovedSeries> {
   const db = getDb();
   const uid = requireUserId();
   const stamp = nowIso();
   const removeType = t.userId !== null;
-  const removed = await db.transaction('rw', db.measurements, db.measurementTypes, db.outbox, async () => {
+  const removed = await db.transaction('rw', db.measurements, db.measurementTypes, db.profile, db.outbox, async (): Promise<RemovedSeries> => {
     const live = (await db.measurements.toArray()).filter((m) => m.typeId === t.id && !m.deletedAt);
     for (const m of live) {
       const gone = { ...m, deletedAt: stamp };
@@ -186,8 +204,10 @@ export async function deleteMeasurementSeries(t: MeasurementType): Promise<Remov
       const gone = { ...t, deletedAt: stamp };
       await db.measurementTypes.put(gone);
       await enqueue(db, { kind: 'upsert', key: entityKey('measurementTypes', t.id), table: 'measurement_types', row: M.measurementTypeToRemote(gone, uid) });
+    } else {
+      await setTypeHidden(db, t.id, true);
     }
-    return { type: removeType ? t : null, measurements: live };
+    return { type: removeType ? t : null, hiddenTypeId: removeType ? null : t.id, measurements: live };
   });
   notifyLocalChange();
   return removed;
@@ -198,7 +218,8 @@ export async function restoreMeasurementSeries(removed: RemovedSeries): Promise<
   if (removed.type) await saveMeasurementType({ ...removed.type, deletedAt: null });
   const db = getDb();
   const uid = requireUserId();
-  await db.transaction('rw', db.measurements, db.outbox, async () => {
+  await db.transaction('rw', db.measurements, db.profile, db.outbox, async () => {
+    if (removed.hiddenTypeId) await setTypeHidden(db, removed.hiddenTypeId, false);
     for (const m of removed.measurements) {
       const back = { ...m, deletedAt: null };
       await db.measurements.put(back);
@@ -244,8 +265,14 @@ export const DEFAULT_PROFILE = (id: string): Profile => ({
   avatarUrl: null,
   weeklyWorkoutGoal: 3,
   defaultRestSec: DEFAULT_REST_SEC,
+  hiddenMeasurementTypes: [],
   serverUpdatedAt: null,
 });
+
+/** Profiel zoals de app het verwacht; een profiel van vóór 9/12 kent hiddenMeasurementTypes nog niet. */
+export function withProfileDefaults(p: Profile | undefined, id: string): Profile {
+  return p ? { ...p, hiddenMeasurementTypes: p.hiddenMeasurementTypes ?? [] } : DEFAULT_PROFILE(id);
+}
 
 export async function saveProfile(p: Profile): Promise<void> {
   const db = getDb();

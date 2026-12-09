@@ -1,23 +1,21 @@
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Plus } from 'lucide-react';
 import { Sparkline } from '@/components/charts';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Button } from '@/components/ui/Button';
-import { Sheet } from '@/components/ui/Sheet';
 import { PageSkeleton } from '@/components/ui/States';
-import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
-import { saveMeasurementType } from '@/lib/db/repo';
+import { useMeasurementTypes, useMeasurements, useProfile } from '@/lib/db/hooks';
 import { PencilButton, TrashButton } from '@/components/ui/HandIcons';
-import { flash, useFlashIds, useSavedFlair } from '@/components/ui/flair';
-import { requireUserId } from '@/lib/db/session';
-import { newId } from '@/lib/ids';
-import type { Measurement, MeasurementKind, MeasurementType } from '@/lib/db/types';
+import { useFlashIds } from '@/components/ui/flair';
+import type { Measurement, MeasurementType } from '@/lib/db/types';
 import { summarizeMeasurements } from '@/domain/measurements';
 import { formatNumber } from '@/domain/format';
 import { formatDate } from '@/domain/dates';
 import { MeasurementForm } from './MeasurementForm';
 import { DeleteMeasurementSheet, type DeleteTarget } from './DeleteMeasurementSheet';
+import { NewTypeSheet } from './NewTypeSheet';
+import { HiddenTypesSheet } from './HiddenTypesSheet';
 
 export function Delta({ diff, pct, unit }: { diff: number | null; pct: number | null; unit: string }) {
   if (diff === null) return null;
@@ -32,7 +30,8 @@ export function Delta({ diff, pct, unit }: { diff: number | null; pct: number | 
 }
 
 export default function MeasurePage() {
-  const types = useMeasurementTypes();
+  const allTypes = useMeasurementTypes();
+  const profile = useProfile();
   const all = useMeasurements();
   const [adding, setAdding] = useState(false);
   const [newType, setNewType] = useState(false);
@@ -43,9 +42,14 @@ export default function MeasurePage() {
   const [editing, setEditing] = useState<Measurement | null>(null);
   const [addFor, setAddFor] = useState<string | undefined>(undefined);
   const [toDelete, setToDelete] = useState<DeleteTarget | null>(null);
+  const [restoring, setRestoring] = useState(false);
   const flashed = useFlashIds();
 
-  if (!types || !all) return <PageSkeleton />;
+  if (!allTypes || !all || !profile) return <PageSkeleton />;
+
+  // 9/12: verborgen standaardmetingen staan niet op de pagina (terugzetten via de stippelkaart onderaan).
+  const types = allTypes.filter((t) => !profile.hiddenMeasurementTypes.includes(t.id));
+  const hidden = allTypes.filter((t) => profile.hiddenMeasurementTypes.includes(t.id));
 
   const togglePen = () => {
     if (mode === 'edit') return setMode(null);
@@ -97,7 +101,7 @@ export default function MeasurePage() {
                 {mode === 'edit' ? (
                   <span className="text-xs font-medium text-accent">{s.current ? 'Aanpassen' : 'Toevoegen'}</span>
                 ) : mode === 'delete' ? (
-                  (s.current || t.userId) && <span className="text-xs font-medium text-danger">Verwijderen</span>
+                  <span className="text-xs font-medium text-danger">Verwijderen</span>
                 ) : (
                   <ChevronRight size={18} className="text-faint" />
                 )}
@@ -127,14 +131,12 @@ export default function MeasurePage() {
                 {body}
               </Link>
             );
-          const off = mode === 'delete' && !s.current && !t.userId;
           return (
             <button
               key={t.id}
               type="button"
-              disabled={off}
               onClick={() => onCard(t, s.current)}
-              className={`card block w-full p-4 text-left transition ${off ? 'opacity-50' : mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
+              className={`card block w-full p-4 text-left transition ${mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
             >
               {body}
             </button>
@@ -143,6 +145,11 @@ export default function MeasurePage() {
         <button type="button" onClick={() => setNewType(true)} className="card flex min-h-[96px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
           <Plus size={16} /> Eigen meting toevoegen
         </button>
+        {hidden.length > 0 && !mode && (
+          <button type="button" onClick={() => setRestoring(true)} className="card flex min-h-[96px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
+            <Plus size={16} /> Verborgen meting terugzetten
+          </button>
+        )}
       </div>
       <MeasurementForm
         open={adding || !!editing}
@@ -156,62 +163,8 @@ export default function MeasurePage() {
         measurement={editing ?? undefined}
       />
       <DeleteMeasurementSheet target={toDelete} onClose={() => setToDelete(null)} onDeleted={() => setBinPlay((n) => n + 1)} />
-      <NewTypeSheet open={newType} onClose={() => setNewType(false)} count={types.length} />
+      <NewTypeSheet open={newType} onClose={() => setNewType(false)} count={allTypes.length} />
+      <HiddenTypesSheet open={restoring} hidden={hidden} onClose={() => setRestoring(false)} />
     </div>
-  );
-}
-
-function NewTypeSheet({ open, onClose, count }: { open: boolean; onClose: () => void; count: number }) {
-  const [name, setName] = useState('');
-  const [unit, setUnit] = useState('cm');
-  const [kind, setKind] = useState<MeasurementKind>('length');
-  const flair = useSavedFlair();
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || !unit.trim()) return;
-    const t: MeasurementType = {
-      id: newId(),
-      userId: requireUserId(),
-      key: `custom_${name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 40)}`,
-      name: name.trim().slice(0, 60),
-      unit: unit.trim().slice(0, 12),
-      kind,
-      sortOrder: 100 + count,
-      serverUpdatedAt: null,
-      deletedAt: null,
-    };
-    await saveMeasurementType(t);
-    await flair.play();
-    setName('');
-    onClose();
-    flash(t.id);
-  };
-  return (
-    <Sheet open={open} onClose={onClose} title="Eigen meting">
-      <form onSubmit={submit} className="space-y-4 p-4">
-        <label className="block">
-          <span className="label">Naam</span>
-          <input className="field mt-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="bv. Kuit" />
-        </label>
-        <div className="grid grid-cols-2 gap-3">
-          <label className="block">
-            <span className="label">Eenheid</span>
-            <input className="field mt-1" value={unit} onChange={(e) => setUnit(e.target.value)} />
-          </label>
-          <label className="block">
-            <span className="label">Soort</span>
-            <select className="field mt-1" value={kind} onChange={(e) => setKind(e.target.value as MeasurementKind)}>
-              <option value="length">Omtrek/lengte</option>
-              <option value="mass">Gewicht</option>
-              <option value="percent">Percentage</option>
-              <option value="other">Andere</option>
-            </select>
-          </label>
-        </div>
-        <Button type="submit" variant="primary" size="lg" block saved={flair.saved}>
-          Toevoegen
-        </Button>
-      </form>
-    </Sheet>
   );
 }

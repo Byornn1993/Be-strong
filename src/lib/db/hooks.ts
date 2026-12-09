@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo } from 'react';
 import { getDb } from './schema';
 import type { Exercise, Template, Workout } from './types';
-import { DEFAULT_PROFILE } from './repo';
+import { withProfileDefaults } from './repo';
 import { requireUserId } from './session';
 
 // Leeshooks: de UI leest altijd uit de lokale database (werkt offline, reageert meteen op wijzigingen).
@@ -75,7 +75,7 @@ export function useDashboardLayout() {
 }
 
 export function useProfile() {
-  return useLiveQuery(async () => (await getDb().profile.get(requireUserId())) ?? DEFAULT_PROFILE(requireUserId()), []);
+  return useLiveQuery(async () => withProfileDefaults(await getDb().profile.get(requireUserId()), requireUserId()), []);
 }
 
 export function useOutboxCount() {

@@ -182,6 +182,8 @@ export interface Profile {
   avatarUrl: string | null;
   weeklyWorkoutGoal: number;
   defaultRestSec: number;
+  /** Ids van meettypes die niet op Metingen staan (9/12: standaardmetingen kun je verbergen, niet verwijderen). */
+  hiddenMeasurementTypes: string[];
   serverUpdatedAt: string | null;
 }
 

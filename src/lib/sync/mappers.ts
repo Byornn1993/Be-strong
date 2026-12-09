@@ -440,6 +440,7 @@ export const remoteProfile = z.object({
   avatar_url: z.string().nullable(),
   weekly_workout_goal: z.number(),
   default_rest_sec: z.number(),
+  hidden_measurement_types: z.array(z.string().uuid()).optional(), // optioneel: bestaat pas na migratie 20261209000100
   updated_at: ts,
 });
 export const profileFromRemote = (r: z.infer<typeof remoteProfile>): Profile => ({
@@ -448,6 +449,7 @@ export const profileFromRemote = (r: z.infer<typeof remoteProfile>): Profile => 
   avatarUrl: r.avatar_url,
   weeklyWorkoutGoal: r.weekly_workout_goal,
   defaultRestSec: r.default_rest_sec,
+  hiddenMeasurementTypes: r.hidden_measurement_types ?? [],
   serverUpdatedAt: r.updated_at,
 });
 export const profileToRemote = (p: Profile) => ({
@@ -456,4 +458,5 @@ export const profileToRemote = (p: Profile) => ({
   avatar_url: p.avatarUrl,
   weekly_workout_goal: p.weeklyWorkoutGoal,
   default_rest_sec: p.defaultRestSec,
+  hidden_measurement_types: p.hiddenMeasurementTypes,
 });
