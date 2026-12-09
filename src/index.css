@@ -570,6 +570,11 @@ html { touch-action: manipulation; }
 @keyframes hdShake{0%,64%,100%{transform:none}72%{transform:rotate(-7deg)}80%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}}
 @keyframes hdFume{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-5px)}}
 
+/* Dashboard (9/12): vuilbakje aan = widgets wiebelen zacht; versleepte widget krijgt een gouden schaduw. Alleen rotate (geen scale, zie hierboven). */
+.dash-jiggle{animation:dashJig .35s ease-in-out infinite alternate}
+@keyframes dashJig{from{transform:rotate(-.35deg)}to{transform:rotate(.35deg)}}
+.dash-drag{opacity:.9;box-shadow:var(--shadow-gold);border-radius:var(--r);cursor:grabbing}
+
 /* Premium-bundel 2 · bevestiging (4/12, zoals Aurum v71 / Ordo). Bij "beperk beweging" doet de algemene regel bovenaan alles stil. */
 .btn-saved{background:linear-gradient(180deg,#C9A46A,#A88550)!important;color:#101418!important;opacity:1!important;animation:svPop .45s cubic-bezier(.32,.72,0,1),svRing .7s ease-out}
 .btn-saved svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:svDraw .35s .05s cubic-bezier(.65,0,.35,1) forwards}

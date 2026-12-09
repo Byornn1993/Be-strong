@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { PageSkeleton } from '@/components/ui/States';
 import { useMeasurementTypes, useMeasurements } from '@/lib/db/hooks';
-import { deleteMeasurement, saveMeasurement, saveMeasurementType } from '@/lib/db/repo';
+import { saveMeasurementType } from '@/lib/db/repo';
 import { PencilButton, TrashButton } from '@/components/ui/HandIcons';
 import { flash, useFlashIds, useSavedFlair } from '@/components/ui/flair';
 import { requireUserId } from '@/lib/db/session';
@@ -17,7 +17,7 @@ import { summarizeMeasurements } from '@/domain/measurements';
 import { formatNumber } from '@/domain/format';
 import { formatDate } from '@/domain/dates';
 import { MeasurementForm } from './MeasurementForm';
-import { toast } from '@/components/ui/Toast';
+import { DeleteMeasurementSheet, type DeleteTarget } from './DeleteMeasurementSheet';
 
 export function Delta({ diff, pct, unit }: { diff: number | null; pct: number | null; unit: string }) {
   if (diff === null) return null;
@@ -42,6 +42,7 @@ export default function MeasurePage() {
   const [binPlay, setBinPlay] = useState(0);
   const [editing, setEditing] = useState<Measurement | null>(null);
   const [addFor, setAddFor] = useState<string | undefined>(undefined);
+  const [toDelete, setToDelete] = useState<DeleteTarget | null>(null);
   const flashed = useFlashIds();
 
   if (!types || !all) return <PageSkeleton />;
@@ -53,7 +54,7 @@ export default function MeasurePage() {
   };
   const toggleBin = () => setMode(mode === 'delete' ? null : 'delete');
 
-  const onCard = async (t: MeasurementType, current: Measurement | null) => {
+  const onCard = (t: MeasurementType, current: Measurement | null) => {
     if (mode === 'edit') {
       if (current) {
         setEditing(current);
@@ -63,17 +64,10 @@ export default function MeasurePage() {
       }
       return;
     }
-    if (mode === 'delete' && current) {
-      setBinPlay((n) => n + 1);
-      await deleteMeasurement(current.id);
-      toast(`${t.name}: ${formatNumber(current.value)} ${current.unit} verwijderd`, {
-        label: 'Ongedaan maken',
-        onClick: () => void saveMeasurement({ ...current, deletedAt: null }),
-      });
-    }
+    if (mode === 'delete') setToDelete({ type: t, current, count: all.filter((m) => m.typeId === t.id).length });
   };
 
-  const hint = mode === 'edit' ? 'Tik op een meting om de laatste waarde aan te passen.' : mode === 'delete' ? 'Tik op een meting om de laatste waarde te verwijderen.' : undefined;
+  const hint = mode === 'edit' ? 'Tik op een meting om de laatste waarde aan te passen.' : mode === 'delete' ? 'Tik op een meting om te kiezen wat je verwijdert.' : undefined;
 
   return (
     <div>
@@ -103,7 +97,7 @@ export default function MeasurePage() {
                 {mode === 'edit' ? (
                   <span className="text-xs font-medium text-accent">{s.current ? 'Aanpassen' : 'Toevoegen'}</span>
                 ) : mode === 'delete' ? (
-                  s.current && <span className="text-xs font-medium text-danger">Verwijderen</span>
+                  (s.current || t.userId) && <span className="text-xs font-medium text-danger">Verwijderen</span>
                 ) : (
                   <ChevronRight size={18} className="text-faint" />
                 )}
@@ -133,13 +127,13 @@ export default function MeasurePage() {
                 {body}
               </Link>
             );
-          const off = mode === 'delete' && !s.current;
+          const off = mode === 'delete' && !s.current && !t.userId;
           return (
             <button
               key={t.id}
               type="button"
               disabled={off}
-              onClick={() => void onCard(t, s.current)}
+              onClick={() => onCard(t, s.current)}
               className={`card block w-full p-4 text-left transition ${off ? 'opacity-50' : mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
             >
               {body}
@@ -161,6 +155,7 @@ export default function MeasurePage() {
         initialTypeId={editing?.typeId ?? addFor}
         measurement={editing ?? undefined}
       />
+      <DeleteMeasurementSheet target={toDelete} onClose={() => setToDelete(null)} onDeleted={() => setBinPlay((n) => n + 1)} />
       <NewTypeSheet open={newType} onClose={() => setNewType(false)} count={types.length} />
     </div>
   );

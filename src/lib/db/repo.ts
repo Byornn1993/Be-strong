@@ -163,6 +163,51 @@ export async function saveMeasurementType(t: MeasurementType): Promise<void> {
   notifyLocalChange();
 }
 
+/** Wat "hele meting" verwijderde, zodat "Ongedaan maken" het precies kan terugzetten. */
+export interface RemovedSeries {
+  type: MeasurementType | null; // alleen gevuld bij een eigen meting (het type zelf ging mee weg)
+  measurements: Measurement[];
+}
+
+/** Vuilbakje · hele meting (9/12): alle waarden van een type weg; bij een eigen meting ook het type zelf. */
+export async function deleteMeasurementSeries(t: MeasurementType): Promise<RemovedSeries> {
+  const db = getDb();
+  const uid = requireUserId();
+  const stamp = nowIso();
+  const removeType = t.userId !== null;
+  const removed = await db.transaction('rw', db.measurements, db.measurementTypes, db.outbox, async () => {
+    const live = (await db.measurements.toArray()).filter((m) => m.typeId === t.id && !m.deletedAt);
+    for (const m of live) {
+      const gone = { ...m, deletedAt: stamp };
+      await db.measurements.put(gone);
+      await enqueue(db, { kind: 'upsert', key: entityKey('measurements', m.id), table: 'body_measurements', row: M.measurementToRemote(gone, uid) });
+    }
+    if (removeType) {
+      const gone = { ...t, deletedAt: stamp };
+      await db.measurementTypes.put(gone);
+      await enqueue(db, { kind: 'upsert', key: entityKey('measurementTypes', t.id), table: 'measurement_types', row: M.measurementTypeToRemote(gone, uid) });
+    }
+    return { type: removeType ? t : null, measurements: live };
+  });
+  notifyLocalChange();
+  return removed;
+}
+
+/** Zet terug wat deleteMeasurementSeries verwijderde (eerst het type, dan de waarden). */
+export async function restoreMeasurementSeries(removed: RemovedSeries): Promise<void> {
+  if (removed.type) await saveMeasurementType({ ...removed.type, deletedAt: null });
+  const db = getDb();
+  const uid = requireUserId();
+  await db.transaction('rw', db.measurements, db.outbox, async () => {
+    for (const m of removed.measurements) {
+      const back = { ...m, deletedAt: null };
+      await db.measurements.put(back);
+      await enqueue(db, { kind: 'upsert', key: entityKey('measurements', m.id), table: 'body_measurements', row: M.measurementToRemote(back, uid) });
+    }
+  });
+  notifyLocalChange();
+}
+
 // ───────────── goals
 export async function saveGoal(g: Goal): Promise<void> {
   const db = getDb();

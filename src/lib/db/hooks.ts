@@ -65,8 +65,13 @@ export function useGoals() {
   return useLiveQuery(async () => (await getDb().goals.toArray()).filter((g) => !g.deletedAt), []);
 }
 
-export function useWidgets() {
-  return useLiveQuery(async () => (await getDb().widgets.toArray()).filter((w) => !w.deletedAt).sort((a, b) => a.position - b.position), []);
+/** Dashboard-widgets. `customized`: er is ooit iets aangepast (ook als nu alles verwijderd is), dan geen standaardset tonen. */
+export function useDashboardLayout() {
+  return useLiveQuery(async () => {
+    const all = await getDb().widgets.toArray();
+    const rows = all.filter((w) => !w.deletedAt).sort((a, b) => a.position - b.position);
+    return { rows, customized: all.length > 0 };
+  }, []);
 }
 
 export function useProfile() {

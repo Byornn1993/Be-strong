@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Dumbbell, Flame, LayoutGrid, Plus, Settings, Target, X } from 'lucide-react';
+import { Dumbbell, Flame, Plus, Settings, Target } from 'lucide-react';
+import { arrayMove } from '@dnd-kit/sortable';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { Button, IconButton } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { EmptyState, PageSkeleton } from '@/components/ui/States';
-import { SortableList } from '@/components/SortableList';
-import { useExerciseMap, useGoals, useMeasurements, useProfile, useWidgets, useWorkouts } from '@/lib/db/hooks';
+import { TrashButton } from '@/components/ui/HandIcons';
+import { useExerciseMap, useGoals, useMeasurements, useDashboardLayout, useProfile, useWorkouts } from '@/lib/db/hooks';
 import { saveProfile, saveWidgets } from '@/lib/db/repo';
 import { newId } from '@/lib/ids';
 import { WIDGET_KINDS, type DashboardWidget, type WidgetKind } from '@/lib/db/types';
@@ -15,8 +16,10 @@ import { goalProgress } from '@/domain/goals';
 import { BODYWEIGHT_TYPE_ID } from '@/data/measurementTypes';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useWorkoutActions, useWorkoutStatus } from '@/features/workout/WorkoutProvider';
-import { newActiveWorkout, reorderExercises } from '@/features/workout/logic';
-import { DEFAULT_WIDGETS, SMALL_WIDGETS, WIDGET_LABELS, Widget } from './widgets';
+import { newActiveWorkout } from '@/features/workout/logic';
+import { DEFAULT_WIDGETS, WIDGET_LABELS, Widget } from './widgets';
+import { DashboardGrid } from './DashboardGrid';
+import { AddWidgetSheet } from './AddWidgetSheet';
 import { toast } from '@/components/ui/Toast';
 
 export default function ProfilePage() {
@@ -26,16 +29,19 @@ export default function ProfilePage() {
   const measurements = useMeasurements();
   const goals = useGoals();
   const exercises = useExerciseMap();
-  const stored = useWidgets();
+  const layout = useDashboardLayout();
   const { start } = useWorkoutActions();
   const { hasActive: active } = useWorkoutStatus();
-  const [editing, setEditing] = useState<WidgetKind[] | null>(null);
+  // 9/12: vuilbakje naast de titel (zoals Metingen) vervangt de knop Widgets; toevoegen via de stippelkaart, sorteren door te slepen.
+  const [deleting, setDeleting] = useState(false);
+  const [binPlay, setBinPlay] = useState(0);
+  const [adding, setAdding] = useState(false);
   const [goalSheet, setGoalSheet] = useState(false);
   const now = useMemo(() => new Date(), []);
 
-  const kinds = useMemo<WidgetKind[]>(() => (stored && stored.length ? stored.map((w) => w.kind) : DEFAULT_WIDGETS), [stored]);
+  const kinds = useMemo<WidgetKind[]>(() => (!layout ? [] : layout.customized ? layout.rows.map((w) => w.kind) : DEFAULT_WIDGETS), [layout]);
 
-  if (!profile || !workouts || !measurements || !goals || !exercises || !stored) return <PageSkeleton />;
+  if (!profile || !workouts || !measurements || !goals || !exercises || !layout) return <PageSkeleton />;
 
   const name = profile.displayName || session?.user.email?.split('@')[0] || 'Atleet';
   const streak = streakWeeks(workouts, now);
@@ -44,6 +50,8 @@ export default function ProfilePage() {
     ? activeGoal.title || goalProgress(activeGoal, { workouts, measurements, bodyweightTypeId: BODYWEIGHT_TYPE_ID, exercises, now }).label
     : `${profile.weeklyWorkoutGoal}× per week`;
 
+  const stored = layout.rows;
+  const hidden = WIDGET_KINDS.filter((k) => !kinds.includes(k));
   const saveLayout = async (list: WidgetKind[]) => {
     const byKind = new Map(stored.map((w) => [w.kind, w]));
     const rows: DashboardWidget[] = list.map((k, i) => ({
@@ -56,14 +64,28 @@ export default function ProfilePage() {
     }));
     const removed = stored.filter((w) => !list.includes(w.kind)).map((w) => ({ ...w, deletedAt: new Date().toISOString() }));
     await saveWidgets([...rows, ...removed]);
-    toast('Overzicht bewaard');
-    setEditing(null);
+  };
+  const removeWidget = async (kind: WidgetKind) => {
+    const before = kinds;
+    setBinPlay((n) => n + 1);
+    await saveLayout(kinds.filter((k) => k !== kind));
+    toast(`${WIDGET_LABELS[kind]} verwijderd`, { label: 'Ongedaan maken', onClick: () => void saveLayout(before) });
+  };
+  const moveWidget = (from: WidgetKind, to: WidgetKind) => void saveLayout(arrayMove(kinds, kinds.indexOf(from), kinds.indexOf(to)));
+  const addWidget = async (kind: WidgetKind) => {
+    setAdding(false);
+    await saveLayout([...kinds, kind]);
+    toast(`${WIDGET_LABELS[kind]} toegevoegd`);
   };
 
   return (
     <div>
       <PageHeader
-        title="Profiel"
+        title="Dashboard"
+        subtitle={deleting ? 'Tik op een widget om hem van je dashboard te halen.' : undefined}
+        titleActions={
+          <TrashButton label={deleting ? 'Klaar met verwijderen' : 'Widgets verwijderen'} on={deleting} onClick={() => setDeleting(!deleting)} playKey={binPlay} />
+        }
         actions={
           <Link to="/settings" aria-label="Instellingen" className="tap flex items-center justify-center rounded-xl text-muted hover:bg-surface-2 hover:text-text">
             <Settings size={22} />
@@ -115,56 +137,22 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between">
-          <p className="label">Overzicht</p>
-          <Button size="sm" variant="ghost" icon={<LayoutGrid size={16} />} onClick={() => setEditing(kinds)}>
-            Widgets
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {kinds.map((k) => (
-            <div key={k} className={SMALL_WIDGETS.includes(k) ? 'col-span-1' : 'col-span-2'}>
-              <Widget kind={k} d={{ workouts, measurements, goals, exercises, profile, now, onGoalClick: () => setGoalSheet(true) }} />
-            </div>
-          ))}
-        </div>
+        <p className="label">Overzicht</p>
+        <DashboardGrid
+          kinds={kinds}
+          deleting={deleting}
+          onRemove={(k) => void removeWidget(k)}
+          onReorder={moveWidget}
+          render={(k) => <Widget kind={k} d={{ workouts, measurements, goals, exercises, profile, now, onGoalClick: () => setGoalSheet(true) }} />}
+        />
+        {hidden.length > 0 && !deleting && (
+          <button type="button" onClick={() => setAdding(true)} className="card flex min-h-[64px] w-full items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
+            <Plus size={16} /> Widget toevoegen
+          </button>
+        )}
       </div>
 
-      <Sheet
-        open={!!editing}
-        onClose={() => setEditing(null)}
-        title="Widgets"
-        footer={
-          <Button variant="primary" size="lg" block onClick={() => editing && saveLayout(editing)}>
-            Bewaren
-          </Button>
-        }
-      >
-        {editing && (
-          <div className="space-y-3 p-3">
-            <SortableList
-              items={editing.map((k) => ({ id: k }))}
-              onReorder={(from, to) => setEditing(reorderExercises(editing.map((k) => ({ id: k })), from, to).map((x) => x.id as WidgetKind))}
-              render={(item, handle) => (
-                <div className="mb-1 flex items-center gap-1 rounded-xl bg-surface-2 pr-1">
-                  {handle}
-                  <span className="flex-1 text-sm">{WIDGET_LABELS[item.id as WidgetKind]}</span>
-                  <IconButton label="Verwijderen" onClick={() => setEditing(editing.filter((k) => k !== item.id))}>
-                    <X size={16} />
-                  </IconButton>
-                </div>
-              )}
-            />
-            {WIDGET_KINDS.filter((k) => !editing.includes(k)).length > 0 && <p className="label pt-2">Toevoegen</p>}
-            {WIDGET_KINDS.filter((k) => !editing.includes(k)).map((k) => (
-              <Button key={k} block size="sm" icon={<Plus size={14} />} onClick={() => setEditing([...editing, k])}>
-                {WIDGET_LABELS[k]}
-              </Button>
-            ))}
-          </div>
-        )}
-      </Sheet>
+      <AddWidgetSheet open={adding} hidden={hidden} onClose={() => setAdding(false)} onAdd={(k) => void addWidget(k)} />
 
       <Sheet open={goalSheet} onClose={() => setGoalSheet(false)} title="Weekdoel">
         <div className="grid grid-cols-4 gap-2 p-4">

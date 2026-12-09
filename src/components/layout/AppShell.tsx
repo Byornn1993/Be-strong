@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Dumbbell, History, Plus, Ruler, Settings, User } from 'lucide-react';
+import { Dumbbell, History, LayoutGrid, Plus, Ruler, Settings } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { ErrorBoundary, PageSkeleton } from '@/components/ui/States';
 import { ActiveWorkoutBar } from './ActiveWorkoutBar';
@@ -14,14 +14,14 @@ const loadWorkoutSheet = () => import('@/features/workout/ActiveWorkoutSheet');
 const ActiveWorkoutSheet = lazy(() => loadWorkoutSheet().then((m) => ({ default: m.ActiveWorkoutSheet })));
 
 const NAV = [
-  { to: '/profile', label: 'Profiel', icon: User },
+  { to: '/profile', label: 'Dashboard', icon: LayoutGrid },
   { to: '/history', label: 'Geschiedenis', icon: History },
   { to: '/workout', label: 'Start', icon: Plus, primary: true },
   { to: '/exercises', label: 'Oefeningen', icon: Dumbbell },
   { to: '/measure', label: 'Metingen', icon: Ruler },
 ] as const;
 
-type Item = { to: string; label: string; icon: typeof User; primary?: boolean };
+type Item = { to: string; label: string; icon: typeof LayoutGrid; primary?: boolean };
 
 // 29/11: pagina's schuiven opzij bij het wisselen via het menu, zoals Aurum v68 en Ordo lists-v30. Richting volgt de volgorde
 // van het menu (naar rechts/lager = nieuwe pagina komt van rechts). Alleen <main> schuift, het menu blijft staan (CSS in index.css).

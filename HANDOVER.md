@@ -8,7 +8,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Athanor app`
 - **Live app:** https://byornn1993.github.io/Be-strong/
 - **Code:** https://github.com/Byornn1993/Be-strong (publiek, branch `main`)
-- **Laatst bijgewerkt:** 5 december 2026
+- **Laatst bijgewerkt:** 9 december 2026
 
 ---
 
@@ -17,7 +17,9 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**Laatste stand (5/12):** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
+**Laatste stand (9/12):** lokaal gecommit, nog te pushen: Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
+
+**Stand 5/12:** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 
 **Werkt (live, dagelijks gebruikt):**
 - Inloggen (registratie staat uit), wachtwoord vergeten.
@@ -25,14 +27,14 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - Templates maken/bewerken (velden volgen het oefeningtype), mappen, dupliceren.
 - Oefeningen: 116 standaardoefeningen + eigen oefeningen, filter op spiergroep of **Cardio**, zoeken ook in het Nederlands.
 - Cardio-type **Tijd + Stand** (stand 0–20) en **Afstand + Tijd** (roeien); tijd typen in minuten.
-- Geschiedenis, kalender, workoutdetail (bewerken), statistieken, PR's, metingen met grafieken, doelen, dashboard-widgets.
+- Geschiedenis, kalender, workoutdetail (bewerken), statistieken, PR's, metingen met grafieken, doelen, dashboard-widgets (Dashboard: vuilbakje, slepen, + Widget toevoegen).
 - Strong-import (CSV): 141 workouts van Bjorn zijn geïmporteerd.
 - Offline werken + sync met conflictmelding; sync-problemen zichtbaar bovenaan op gsm.
 - Licht/donker thema in de Bjorn huisstijl.
 
 **Design-standaard (28/11, live):** Athanor volgt `../DESIGN-STANDAARD.md` (Aurum als norm). Alleen Tailwind-klassen en CSS.
 - Inhoud tot **1800 px** (was `max-w-6xl` = 1152). Geschiedenis, Oefeningen, Metingen en templates 4 per rij vanaf 1600 px.
-- **Gsm liggend** (`(orientation: landscape) and (max-height: 500px)`): de menubalk onderaan wordt een **icoonstrook links van 64 px** (namen voor schermlezers), `--nav-h` = 0, de "workout bezig"-balk schuift naast de strook. Ook op een Pro Max ≥ 900 px (daar vervangt de strook de zijbalk; Instellingen via het tandwiel op Profiel). CSS onderaan `src/index.css` (`nav.bottom-nav`, `aside.app-side`, `.app-content`, `.workout-bar`).
+- **Gsm liggend** (`(orientation: landscape) and (max-height: 500px)`): de menubalk onderaan wordt een **icoonstrook links van 64 px** (namen voor schermlezers), `--nav-h` = 0, de "workout bezig"-balk schuift naast de strook. Ook op een Pro Max ≥ 900 px (daar vervangt de strook de zijbalk; Instellingen via het tandwiel op Dashboard). CSS onderaan `src/index.css` (`nav.bottom-nav`, `aside.app-side`, `.app-content`, `.workout-bar`).
 - Gsm staand en laptop-navigatie ongewijzigd (390×844 pixel-identiek). Getest: `tsc`, 51 unit tests, eslint, screenshots met nepdata op 1920/1440/1280/1024/390/844, licht/donker, ook een lopende workout liggend.
 
 **Half af / niet getest:**
