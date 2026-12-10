@@ -8,7 +8,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 - **Projectmap:** `C:\Users\Gebruiker\OneDrive\Documenten\Magnus Opus\Athanor app`
 - **Live app:** https://byornn1993.github.io/Be-strong/
 - **Code:** https://github.com/Byornn1993/Be-strong (publiek, branch `main`)
-- **Laatst bijgewerkt:** 9 december 2026
+- **Laatst bijgewerkt:** 10 december 2026
 
 ---
 
@@ -17,7 +17,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**Laatste stand (9/12):** lokaal gecommit, nog te pushen (migratie 20261209000100 staat al op productie): standaardmetingen verbergen via het vuilbakje, Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
+**Laatste stand (10/12):** hoogtelijnen-achtergrond + vollere panelen (zoals Ordo en Aurum), lokaal gecommit. **Stand 9/12:** lokaal gecommit, nog te pushen (migratie 20261209000100 staat al op productie): standaardmetingen verbergen via het vuilbakje, Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
 
 **Stand 5/12:** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 

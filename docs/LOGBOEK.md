@@ -140,3 +140,8 @@ Wijzigingen per versie/datum zoals ze in §2 van HANDOVER.md stonden.
 - Database: migratie `20261209000100_hidden_measurement_types.sql` (kolom `profiles.hidden_measurement_types uuid[]`, standaard leeg, max 100). **Uitgevoerd op productie op 9/12** (via de Supabase-connector, met Bjorns ja); daarna nagekeken: 2 profielen, beide leeg. `setup-productie.sql` opnieuw gegenereerd. Test: `tests/rls/hiddenMeasurementTypes.test.ts` (herhaalbaar, RLS, max 100).
 - App: `Profile.hiddenMeasurementTypes` (mapper optioneel, `withProfileDefaults` voor oude lokale profielen), `deleteMeasurementSeries`/`restoreMeasurementSeries`/`showMeasurementType` in `repo.ts`. "+ Meting" toont alleen zichtbare metingen. `NewTypeSheet` naar eigen bestand (MeasurePage werd te lang).
 - Getest: typecheck, lint (0 fouten), 72 tests, build; Chromium met nep-Supabase: 3 standaardkaarten weg, lijst lokaal + in de sync-wachtrij, Arm teruggezet. Niet op de iPhone getest.
+
+**10 december: hoogtelijnen-achtergrond (zoals Ordo lists-v122 en Aurum v96)**
+- Bjorns bureaubladachtergrond achter alles (`body::before` en de volledige-schermvensters `.page-bg`), een tint zachter (`--bg-dim` 82%); donker = origineel, licht = crème versie, staand scherm = gedraaide kaart. Bestanden in `src/assets/achtergrond/` (Vite zet ze met hash in `assets/`; niet in de offline-cache, zonder bereik val je terug op de gewone kleur).
+- Panelen een tintje voller: `--card` donker 55% → 68%, licht 75% → 85%.
+- Getest: typecheck, lint (0 fouten), 72 tests, build; inlogscherm bekeken in donker en licht (laptop + gsm). Niet op een echte iPhone.
