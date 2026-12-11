@@ -1,8 +1,8 @@
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatNumber } from '@/domain/format';
 import type { Point } from './charts';
 
-// Grafieken in de huisstijl: goud op een subtiel raster (--line-2).
+// Grafieken in de huisstijl op een subtiel raster (--line-2). Staven: goud alleen voor een week die het doel haalt, de rest neutraal (unslop-ronde 2).
 // Niet rechtstreeks importeren: gebruik '@/components/charts' (laadt Recharts pas als er een grafiek getoond wordt).
 
 const axis = { stroke: 'var(--muted)', fontSize: 12, tickLine: false, axisLine: false } as const;
@@ -13,14 +13,22 @@ const tooltipStyle = {
   cursor: { fill: 'var(--accent-soft)', stroke: 'var(--line)' },
 } as const;
 
+const NEUTRAL_BAR = 'color-mix(in srgb, var(--muted) 45%, transparent)';
+
+/** Breedte van de y-as, zodat grote getallen (12.000) niet afgeknipt worden. */
+function axisWidth(data: Point[]): number {
+  const longest = Math.max(1, ...data.map((p) => formatNumber(p.value ?? 0).length));
+  return 16 + longest * 7;
+}
+
 export function TrendChart({ data, unit = '', height = 200 }: { data: Point[]; unit?: string; height?: number }) {
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer>
-        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
+        <LineChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
           <CartesianGrid stroke="var(--line-2)" vertical={false} />
           <XAxis dataKey="label" {...axis} minTickGap={24} />
-          <YAxis {...axis} domain={['auto', 'auto']} width={44} tickFormatter={(v: number) => formatNumber(v)} />
+          <YAxis {...axis} domain={['auto', 'auto']} width={axisWidth(data)} tickFormatter={(v: number) => formatNumber(v)} />
           <Tooltip {...tooltipStyle} formatter={(v: number) => [`${formatNumber(v)} ${unit}`.trim(), '']} separator="" />
           <Line type="monotone" dataKey="value" stroke="var(--accent)" strokeWidth={2.2} dot={{ r: 2.5, fill: 'var(--accent)' }} activeDot={{ r: 5 }} connectNulls isAnimationActive={false} />
         </LineChart>
@@ -33,13 +41,17 @@ export function BarsChart({ data, goal, unit = '', height = 180 }: { data: Point
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer>
-        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -18 }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: -8 }}>
           <CartesianGrid stroke="var(--line-2)" vertical={false} />
           <XAxis dataKey="label" {...axis} interval="preserveStartEnd" minTickGap={8} />
-          <YAxis {...axis} allowDecimals={false} width={44} tickFormatter={(v: number) => formatNumber(v)} />
+          <YAxis {...axis} allowDecimals={false} width={axisWidth(data)} tickFormatter={(v: number) => formatNumber(v)} />
           <Tooltip {...tooltipStyle} formatter={(v: number) => [`${formatNumber(v)} ${unit}`.trim(), '']} separator="" />
           {goal !== undefined && <ReferenceLine y={goal} stroke="var(--champ)" strokeDasharray="4 4" label={{ value: `doel ${goal}`, fill: 'var(--champ)', fontSize: 11, position: 'insideTopRight' }} />}
-          <Bar dataKey="value" fill="var(--accent)" radius={[6, 6, 0, 0]} maxBarSize={28} isAnimationActive={false} />
+          <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={28} isAnimationActive={false}>
+            {data.map((p, i) => (
+              <Cell key={i} fill={goal !== undefined && (p.value ?? 0) >= goal ? 'var(--accent)' : NEUTRAL_BAR} />
+            ))}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
     </div>

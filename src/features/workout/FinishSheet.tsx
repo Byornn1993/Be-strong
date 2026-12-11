@@ -18,7 +18,9 @@ import { useWorkoutActions } from './WorkoutProvider';
 export function formatPr(p: NewPr): string {
   const unit = p.kind === 'repsAtWeight' ? ' reps' : p.kind === 'longestDuration' ? ' s' : p.kind === 'longestDistance' ? ' m' : ' kg';
   const at = p.kind === 'repsAtWeight' && p.atWeight ? ` @ ${formatNumber(p.atWeight)} kg` : '';
-  return `${formatNumber(p.value)}${unit}${at} (was ${formatNumber(p.previous)})`;
+  // geschatte 1RM: één decimaal, zoals een gewicht (geen 63,33 kg)
+  const f = (n: number) => formatNumber(p.kind === 'estimated1RM' ? Math.round(n * 10) / 10 : n);
+  return `${f(p.value)}${unit}${at} (was ${f(p.previous)})`;
 }
 
 export function FinishSheet({

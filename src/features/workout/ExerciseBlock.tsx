@@ -53,7 +53,7 @@ export const ExerciseBlock = memo(
                 <Link2 size={12} /> {supersetLabel}
               </p>
             )}
-            <h3 className="truncate text-[17px] font-semibold text-accent">{we.exerciseName}</h3>
+            <h3 className="truncate text-[17px] font-semibold">{we.exerciseName}</h3>
             {we.note && <p className="mt-0.5 text-xs text-muted">{we.note}</p>}
           </div>
           <button
@@ -105,7 +105,7 @@ export const ExerciseBlock = memo(
         </div>
 
         {/* Kernactie tijdens het trainen: volle duimhoogte (44px) en duidelijk zichtbaar */}
-        <Button block className="mt-2 border-dashed font-medium text-muted hover:text-text" icon={<Plus size={18} />} onClick={() => actions.onAddSet(we.id)}>
+        <Button block variant="ghost" className="mt-2 font-medium text-muted hover:text-text" icon={<Plus size={18} />} onClick={() => actions.onAddSet(we.id)}>
           Set toevoegen
         </Button>
 

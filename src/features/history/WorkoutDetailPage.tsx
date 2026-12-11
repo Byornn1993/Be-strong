@@ -77,7 +77,7 @@ export default function WorkoutDetailPage() {
       <div className="space-y-4 px-4 desk:px-0">
         {params.get('finished') && (
           <div className="flex items-center gap-2 rounded-card border border-accent/30 bg-primary-soft p-3 text-sm text-accent">
-            <CheckCircle2 size={18} /> Workout opgeslagen. Stronger than yesterday!
+            <CheckCircle2 size={18} /> Workout opgeslagen · Stronger than yesterday
           </div>
         )}
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">

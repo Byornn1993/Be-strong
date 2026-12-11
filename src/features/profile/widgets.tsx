@@ -84,8 +84,8 @@ export function Widget({ kind, d }: { kind: WidgetKind; d: WidgetData }) {
     case 'workouts_this_month': {
       const n = workoutsInMonth(d.workouts, d.now).length;
       return (
-        <Card className="kpi-hero p-4">
-          <p className="label text-accent">Workouts</p>
+        <Card className="p-4">
+          <p className="label">Workouts</p>
           <p className="num mt-1 text-2xl font-semibold text-accent">{n}</p>
           <p className="text-xs text-muted">deze maand</p>
         </Card>
@@ -176,7 +176,7 @@ function RecentPrs({ workouts }: { workouts: Workout[] }) {
     <Card>
       <CardHeader title="Recente PR's" />
       <ul className="space-y-2 p-4 text-sm">
-        {prs.length === 0 && <li className="text-muted">Nog geen records. Blijf sterker worden!</li>}
+        {prs.length === 0 && <li className="text-muted">Nog geen records</li>}
         {prs.map((p, i) => (
           <li key={i} className="flex gap-2">
             <Trophy size={16} className="mt-0.5 shrink-0 text-accent" />

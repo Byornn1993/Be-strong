@@ -20,7 +20,7 @@ export function AuthScreen({ children }: { children: React.ReactNode }) {
           <h1 className="mt-4 text-3xl font-bold tracking-tight">
             Atha<span className="text-accent">nor</span>
           </h1>
-          <p className="mt-1 text-muted">Stronger than yesterday.</p>
+          <p className="mt-1 text-muted">Stronger than yesterday</p>
         </div>
         {children}
         <p className="mt-6 text-center text-xs text-faint">Privé-app. Nieuwe accounts kunnen zich niet registreren.</p>

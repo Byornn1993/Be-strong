@@ -125,7 +125,7 @@ export function AppShell({ children }: { children?: ReactNode }) {
           <Logo size={38} />
           <div>
             <p className="font-bold leading-tight tracking-tight">Athanor</p>
-            <p className="text-[11.5px] text-muted">Stronger than yesterday.</p>
+            <p className="text-[11.5px] text-muted">Stronger than yesterday</p>
           </div>
         </div>
         <nav className="flex flex-col gap-1" aria-label="Hoofdnavigatie">

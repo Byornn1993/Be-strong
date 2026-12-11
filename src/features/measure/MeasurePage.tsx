@@ -96,8 +96,11 @@ export default function MeasurePage() {
           const series = all.filter((m) => m.typeId === t.id).slice(-12);
           const body = (
             <>
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium">{t.name}</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium">
+                  {t.name}
+                  {!s.current && <span className="ml-2 font-normal text-faint">Nog geen meting</span>}
+                </p>
                 {mode === 'edit' ? (
                   <span className="text-xs font-medium text-accent">{s.current ? 'Aanpassen' : 'Toevoegen'}</span>
                 ) : mode === 'delete' ? (
@@ -120,14 +123,12 @@ export default function MeasurePage() {
                     <Sparkline data={series.map((m) => ({ label: m.measuredAt, value: m.value }))} />
                   )}
                 </div>
-              ) : (
-                <p className="mt-2 text-sm text-faint">Nog geen meting</p>
-              )}
+              ) : null}
             </>
           );
           if (!mode)
             return (
-              <Link key={t.id} to={`/measure/${t.id}`} className={`card block p-4 transition hover:border-accent/40${flashed.includes(t.id) ? ' anim-flash' : ''}`}>
+              <Link key={t.id} to={`/measure/${t.id}`} className={`card block ${s.current ? 'p-4' : 'px-4 py-3'} transition hover:border-accent/40${flashed.includes(t.id) ? ' anim-flash' : ''}`}>
                 {body}
               </Link>
             );
@@ -136,17 +137,17 @@ export default function MeasurePage() {
               key={t.id}
               type="button"
               onClick={() => onCard(t, s.current)}
-              className={`card block w-full p-4 text-left transition ${mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
+              className={`card block w-full ${s.current ? 'p-4' : 'px-4 py-3'} text-left transition ${mode === 'edit' ? 'border-accent/60 hover:border-accent' : 'border-danger/60 hover:border-danger'}`}
             >
               {body}
             </button>
           );
         })}
-        <button type="button" onClick={() => setNewType(true)} className="card flex min-h-[96px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
+        <button type="button" onClick={() => setNewType(true)} className="flex min-h-[44px] items-center justify-center gap-2 rounded-card text-sm text-muted hover:bg-champ/[0.07] hover:text-text">
           <Plus size={16} /> Eigen meting toevoegen
         </button>
         {hidden.length > 0 && !mode && (
-          <button type="button" onClick={() => setRestoring(true)} className="card flex min-h-[96px] items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
+          <button type="button" onClick={() => setRestoring(true)} className="flex min-h-[44px] items-center justify-center gap-2 rounded-card text-sm text-muted hover:bg-champ/[0.07] hover:text-text">
             <Plus size={16} /> Verborgen meting terugzetten
           </button>
         )}

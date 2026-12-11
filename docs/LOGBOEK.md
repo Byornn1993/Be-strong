@@ -145,3 +145,12 @@ Wijzigingen per versie/datum zoals ze in §2 van HANDOVER.md stonden.
 - Bjorns bureaubladachtergrond achter alles (`body::before` en de volledige-schermvensters `.page-bg`), een tint zachter (`--bg-dim` 82%); donker = origineel, licht = crème versie, staand scherm = gedraaide kaart. Bestanden in `src/assets/achtergrond/` (Vite zet ze met hash in `assets/`; niet in de offline-cache, zonder bereik val je terug op de gewone kleur).
 - Panelen een tintje voller: `--card` donker 55% → 68%, licht 75% → 85%.
 - Getest: typecheck, lint (0 fouten), 72 tests, build; inlogscherm bekeken in donker en licht (laptop + gsm). Niet op een echte iPhone.
+
+**11 december: unslop-ronde (skill `Skills/unslop-ui`, polijstmodus, Bjorns akkoord; zoals Ordo lists-v125 en Aurum v100)**
+- Richting: stevig, gefocust, eerlijk. Signatuur: goud = beter dan vorige keer (PR, behaald weekdoel, hoofdknop). Finish, Template, vette titels en animaties bewust gelaten (Bjorn).
+- `.label` grijs i.p.v. goud; oefeningnaam in een lopende workout en "Gesynchroniseerd" niet meer goud; `.kpi-hero` zonder verloop, rand en streep (het getal blijft goud).
+- Grafiek Workouts per week: goud alleen voor weken die het doel halen, de rest neutraal; volume neutraal. Y-as breed genoeg voor grote getallen (`axisWidth`), ook bij Lichaamsgewicht.
+- Afspeelknoppen bij templates rustig (rand, geen goud of schaduw). Letterblokjes weg: `ExerciseAvatar` verwijderd (gaf nooit een foto mee; bestand in `Magnus Opus/Archief/athanor-2026-12-11/`).
+- Metingen: lege soort = compacte regel; "Set toevoegen", "Eigen meting toevoegen", "Widget toevoegen" zonder gestippeld kader. Focusrand volgt de ronding van kaarten.
+- Geschatte 1RM op één decimaal (`formatPr`). "Stronger than yesterday" zonder punt; geen uitroeptekens ("Nog geen records", "Workout opgeslagen · Stronger than yesterday").
+- Getest: typecheck, lint (0 fouten, 15 bekende waarschuwingen), 72 tests, build; schermen met nep-Supabase en voorbeelddata (Dashboard, Start workout, lopende workout, Geschiedenis, Oefeningen, Metingen; gsm + laptop, licht + donker), geen JS-fouten. Niet op een echte iPhone. Voor/na: `Design apps/athanor-unslop-ui-voor-na.html`.

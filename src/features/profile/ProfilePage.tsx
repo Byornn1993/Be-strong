@@ -146,7 +146,7 @@ export default function ProfilePage() {
           render={(k) => <Widget kind={k} d={{ workouts, measurements, goals, exercises, profile, now, onGoalClick: () => setGoalSheet(true) }} />}
         />
         {hidden.length > 0 && !deleting && (
-          <button type="button" onClick={() => setAdding(true)} className="card flex min-h-[64px] w-full items-center justify-center gap-2 border-dashed text-sm text-muted hover:text-text">
+          <button type="button" onClick={() => setAdding(true)} className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-card text-sm text-muted hover:bg-champ/[0.07] hover:text-text">
             <Plus size={16} /> Widget toevoegen
           </button>
         )}

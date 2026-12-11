@@ -248,6 +248,11 @@ input[type='number']::-webkit-outer-spin-button {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* Kaarten: de focusrand volgt de ronde hoeken (unslop-ronde 2) */
+.card:focus-visible,
+.card :focus-visible {
+  border-radius: inherit;
+}
 
 @layer components {
   .card {
@@ -264,12 +269,12 @@ input[type='number']::-webkit-outer-spin-button {
     @apply min-h-[44px] min-w-[44px];
   }
   /* Premium-bundel 1 · typografie (4/12), Unslop-ronde 7/12 (zoals Ordo lists-v113 en Aurum v90):
-     sectiekopje in gewone zinsletters, goud, zonder brede letterafstand */
+     sectiekopje in gewone zinsletters zonder brede letterafstand. Unslop-ronde 2 (11/12): grijs, goud is voor PR's en behaalde doelen */
   .label {
     font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0;
-    color: var(--accent-text);
+    color: var(--muted);
   }
   /* Paginatitel 28 (gsm) / 30 (vanaf zijbalk), krappe letterafstand */
   .h1 {
@@ -316,12 +321,6 @@ input[type='number']::-webkit-outer-spin-button {
   .bar > span,
   .bar-lg > span {
     @apply block h-full rounded-full bg-accent;
-  }
-  /* Belangrijkste KPI-tegel: subtiel gouden accent */
-  .kpi-hero {
-    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 14%, var(--card)), var(--card));
-    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-    box-shadow: inset 0 2px 0 var(--accent);
   }
 }
 

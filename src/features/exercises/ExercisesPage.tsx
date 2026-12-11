@@ -4,7 +4,6 @@ import { Plus, Search } from 'lucide-react';
 import { Chip, PageHeader } from '@/components/ui/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, Spinner } from '@/components/ui/States';
-import { ExerciseAvatar } from '@/components/ExerciseAvatar';
 import { useExercises, useWorkouts } from '@/lib/db/hooks';
 import { EQUIPMENT, EXERCISE_TYPES, MUSCLES, type Equipment, type ExerciseType } from '@/lib/db/types';
 import { EQUIPMENT_LABELS, MUSCLE_LABELS, TYPE_LABELS } from '@/domain/exerciseTypes';
@@ -99,7 +98,6 @@ export default function ExercisesPage() {
           {list.map((e) => (
             <li key={e.id}>
               <Link to={`/exercises/${e.id}`} className="flex min-h-[60px] items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface">
-                <ExerciseAvatar name={e.name} muscle={e.primaryMuscle} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{e.name}</span>
                   <span className="block text-xs text-muted">

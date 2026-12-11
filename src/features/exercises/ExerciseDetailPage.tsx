@@ -6,7 +6,6 @@ import { Button, IconButton } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
 import { EmptyState, PageSkeleton } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
-import { ExerciseAvatar } from '@/components/ExerciseAvatar';
 import { TrendChart } from '@/components/charts';
 import { useExercise, useExercisePref, useWorkouts } from '@/lib/db/hooks';
 import { deleteExercise, saveExercisePref } from '@/lib/db/repo';
@@ -92,7 +91,6 @@ export default function ExerciseDetailPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Card className="p-4">
               <div className="flex items-center gap-4">
-                <ExerciseAvatar name={ex.name} muscle={ex.primaryMuscle} size={72} />
                 <div className="text-sm">
                   <p>
                     <span className="text-muted">Spiergroep:</span> {MUSCLE_LABELS[ex.primaryMuscle]}

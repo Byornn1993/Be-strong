@@ -3,7 +3,6 @@ import { Check, Plus, Search } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { Button } from '@/components/ui/Button';
 import { Chip } from '@/components/ui/PageHeader';
-import { ExerciseAvatar } from '@/components/ExerciseAvatar';
 import { Spinner } from '@/components/ui/States';
 import { useExercises } from '@/lib/db/hooks';
 import { MUSCLES, type Exercise } from '@/lib/db/types';
@@ -96,7 +95,6 @@ export function ExercisePicker({
             return (
               <li key={e.id}>
                 <button type="button" onClick={() => toggle(e.id)} className={`flex min-h-[56px] w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left ${on ? 'bg-primary-soft' : 'hover:bg-surface-2'}`}>
-                  <ExerciseAvatar name={e.name} muscle={e.primaryMuscle} size={40} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-medium">{e.name}</span>
                     <span className="block text-xs text-muted">

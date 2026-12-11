@@ -17,7 +17,7 @@ export function useSyncLabel() {
   return { tone: 'ok', icon: Check, text: 'Gesynchroniseerd' } as const;
 }
 
-const toneClass = { ok: 'text-accent', muted: 'text-muted', warn: 'text-warn', danger: 'text-danger' } as const;
+const toneClass = { ok: 'text-muted', muted: 'text-muted', warn: 'text-warn', danger: 'text-danger' } as const;
 
 export function SyncIndicator({ compact = false }: { compact?: boolean }) {
   const l = useSyncLabel();

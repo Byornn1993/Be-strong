@@ -6,7 +6,6 @@ import { Button, IconButton } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { EmptyState, Spinner } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
-import { ExerciseAvatar } from '@/components/ExerciseAvatar';
 import { useExerciseMap, useLastPerformed, useTemplates } from '@/lib/db/hooks';
 import { cloneTemplate, deleteTemplate, saveTemplate } from '@/lib/db/repo';
 import type { ExerciseType, SetValues, Template } from '@/lib/db/types';
@@ -128,7 +127,7 @@ export default function StartWorkoutPage() {
                         aria-label={`${t.name} starten`}
                         title="Start workout"
                         onClick={() => startTemplate(t)}
-                        className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-ink shadow-gold transition active:scale-95"
+                        className="absolute bottom-2 right-2 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-transparent text-text transition hover:border-accent hover:text-accent active:scale-95"
                       >
                         <Play size={18} fill="currentColor" className="ml-0.5" />
                       </button>
@@ -167,7 +166,6 @@ export default function StartWorkoutPage() {
               const ex = exercises.get(te.exerciseId);
               return (
                 <li key={te.id} className="flex items-center gap-3 rounded-xl p-2">
-                  <ExerciseAvatar name={ex?.name ?? '?'} muscle={ex?.primaryMuscle} />
                   <div className="min-w-0 flex-1">
                     <Link to={`/exercises/${te.exerciseId}`} className="block truncate font-medium hover:text-accent">
                       {te.sets.length} × {ex?.name ?? 'Onbekende oefening'}
