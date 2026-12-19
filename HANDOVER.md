@@ -17,7 +17,7 @@ Overdrachtsdocument voor een nieuwe Claude-sessie (Claude Cowork) zonder voorken
 
 ## 2. Huidige status
 
-**Laatste stand (11/12):** unslop-ronde (goud = beter dan vorige keer, geen letterblokjes, rustigere Metingen), lokaal gecommit. **10/12:** hoogtelijnen-achtergrond + vollere panelen (zoals Ordo en Aurum), lokaal gecommit. **Stand 9/12:** lokaal gecommit, nog te pushen (migratie 20261209000100 staat al op productie): standaardmetingen verbergen via het vuilbakje, Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
+**Laatste stand (19/12):** Metingen: naam en alle waarden aanpassen via het potloodje, lokaal gecommit. **Eerst migratie 20261219000100 op productie, dan pas pushen.** **11/12:** unslop-ronde (goud = beter dan vorige keer, geen letterblokjes, rustigere Metingen), lokaal gecommit. **10/12:** hoogtelijnen-achtergrond + vollere panelen (zoals Ordo en Aurum), lokaal gecommit. **Stand 9/12:** lokaal gecommit, nog te pushen (migratie 20261209000100 staat al op productie): standaardmetingen verbergen via het vuilbakje, Profiel heet Dashboard, vuilbakje voor widgets, slepen om te sorteren, "+ Widget toevoegen", en bij Metingen een keuze *laatste waarde* of *hele meting* (zie LOGBOEK 9/12).
 
 **Stand 5/12:** alles staat live, GitHub en laptop zijn gelijk. Op 5/12 door Bjorn op iPhone/laptop goed bevonden: zoekvenster, cardio (tijd + stand), template-velden, premium-bundel, Metingen-icoontjes, opstartscherm 3x per dag. Ideeën (afbeeldingen bij oefeningen, PR's voor cardio, E2E-tests, minder data laden): Bjorn wil ze niet (5/12). Wat er per datum veranderde: [docs/LOGBOEK.md](docs/LOGBOEK.md) (onderaan).
 

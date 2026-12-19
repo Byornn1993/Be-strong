@@ -184,6 +184,8 @@ export interface Profile {
   defaultRestSec: number;
   /** Ids van meettypes die niet op Metingen staan (9/12: standaardmetingen kun je verbergen, niet verwijderen). */
   hiddenMeasurementTypes: string[];
+  /** Eigen namen voor standaardmetingen (19/12): id → naam. Eigen metingen krijgen hun nieuwe naam rechtstreeks. */
+  measurementTypeNames: Record<string, string>;
   serverUpdatedAt: string | null;
 }
 

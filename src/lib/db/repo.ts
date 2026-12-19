@@ -213,6 +213,23 @@ export async function deleteMeasurementSeries(t: MeasurementType): Promise<Remov
   return removed;
 }
 
+/**
+ * Meting hernoemen (19/12). Eigen meting: de naam zelf verandert. Standaardmeting (voor iedereen dezelfde rij):
+ * de nieuwe naam komt in je profiel; terugzetten naar de oorspronkelijke naam haalt die weer weg.
+ */
+export async function renameMeasurementType(t: MeasurementType, name: string): Promise<void> {
+  const clean = name.trim().slice(0, 60);
+  if (!clean) return;
+  if (t.userId) return saveMeasurementType({ ...t, name: clean });
+  const db = getDb();
+  const uid = requireUserId();
+  const p = withProfileDefaults(await db.profile.get(uid), uid);
+  const original = (await db.measurementTypes.get(t.id))?.name;
+  const rest = { ...p.measurementTypeNames };
+  delete rest[t.id];
+  await saveProfile({ ...p, measurementTypeNames: clean === original ? rest : { ...rest, [t.id]: clean } });
+}
+
 /** Zet terug wat deleteMeasurementSeries verwijderde (eerst het type, dan de waarden). */
 export async function restoreMeasurementSeries(removed: RemovedSeries): Promise<void> {
   if (removed.type) await saveMeasurementType({ ...removed.type, deletedAt: null });
@@ -266,12 +283,13 @@ export const DEFAULT_PROFILE = (id: string): Profile => ({
   weeklyWorkoutGoal: 3,
   defaultRestSec: DEFAULT_REST_SEC,
   hiddenMeasurementTypes: [],
+  measurementTypeNames: {},
   serverUpdatedAt: null,
 });
 
-/** Profiel zoals de app het verwacht; een profiel van vóór 9/12 kent hiddenMeasurementTypes nog niet. */
+/** Profiel zoals de app het verwacht; een ouder profiel kent hiddenMeasurementTypes (9/12) of measurementTypeNames (19/12) nog niet. */
 export function withProfileDefaults(p: Profile | undefined, id: string): Profile {
-  return p ? { ...p, hiddenMeasurementTypes: p.hiddenMeasurementTypes ?? [] } : DEFAULT_PROFILE(id);
+  return p ? { ...p, hiddenMeasurementTypes: p.hiddenMeasurementTypes ?? [], measurementTypeNames: p.measurementTypeNames ?? {} } : DEFAULT_PROFILE(id);
 }
 
 export async function saveProfile(p: Profile): Promise<void> {

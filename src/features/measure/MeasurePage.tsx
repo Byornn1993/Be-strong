@@ -16,6 +16,7 @@ import { MeasurementForm } from './MeasurementForm';
 import { DeleteMeasurementSheet, type DeleteTarget } from './DeleteMeasurementSheet';
 import { NewTypeSheet } from './NewTypeSheet';
 import { HiddenTypesSheet } from './HiddenTypesSheet';
+import { EditTypeSheet } from './EditTypeSheet';
 
 export function Delta({ diff, pct, unit }: { diff: number | null; pct: number | null; unit: string }) {
   if (diff === null) return null;
@@ -35,11 +36,12 @@ export default function MeasurePage() {
   const all = useMeasurements();
   const [adding, setAdding] = useState(false);
   const [newType, setNewType] = useState(false);
-  // 4/12: één potloodje en één vuilbakje naast de titel (master). Aan = tik op een kaart om de laatste meting aan te passen / weg te gooien.
+  // 4/12: één potloodje en één vuilbakje naast de titel (master). Aan = tik op een kaart om aan te passen / weg te gooien.
+  // 19/12: potloodje opent de naam + alle waarden van die kaart (niet meer alleen de laatste).
   const [mode, setMode] = useState<'edit' | 'delete' | null>(null);
   const [penPlay, setPenPlay] = useState(0);
   const [binPlay, setBinPlay] = useState(0);
-  const [editing, setEditing] = useState<Measurement | null>(null);
+  const [editType, setEditType] = useState<string | null>(null);
   const [addFor, setAddFor] = useState<string | undefined>(undefined);
   const [toDelete, setToDelete] = useState<DeleteTarget | null>(null);
   const [restoring, setRestoring] = useState(false);
@@ -59,19 +61,11 @@ export default function MeasurePage() {
   const toggleBin = () => setMode(mode === 'delete' ? null : 'delete');
 
   const onCard = (t: MeasurementType, current: Measurement | null) => {
-    if (mode === 'edit') {
-      if (current) {
-        setEditing(current);
-      } else {
-        setAddFor(t.id);
-        setAdding(true);
-      }
-      return;
-    }
+    if (mode === 'edit') return setEditType(t.id);
     if (mode === 'delete') setToDelete({ type: t, current, count: all.filter((m) => m.typeId === t.id).length });
   };
 
-  const hint = mode === 'edit' ? 'Tik op een meting om de laatste waarde aan te passen.' : mode === 'delete' ? 'Tik op een meting om te kiezen wat je verwijdert.' : undefined;
+  const hint = mode === 'edit' ? 'Tik op een meting om de naam of een waarde aan te passen.' : mode === 'delete' ? 'Tik op een meting om te kiezen wat je verwijdert.' : undefined;
 
   return (
     <div>
@@ -102,7 +96,7 @@ export default function MeasurePage() {
                   {!s.current && <span className="ml-2 font-normal text-faint">Nog geen meting</span>}
                 </p>
                 {mode === 'edit' ? (
-                  <span className="text-xs font-medium text-accent">{s.current ? 'Aanpassen' : 'Toevoegen'}</span>
+                  <span className="text-xs font-medium text-accent">Aanpassen</span>
                 ) : mode === 'delete' ? (
                   <span className="text-xs font-medium text-danger">Verwijderen</span>
                 ) : (
@@ -153,16 +147,15 @@ export default function MeasurePage() {
         )}
       </div>
       <MeasurementForm
-        open={adding || !!editing}
+        open={adding}
         onClose={() => {
           setAdding(false);
-          setEditing(null);
           setAddFor(undefined);
         }}
         types={types}
-        initialTypeId={editing?.typeId ?? addFor}
-        measurement={editing ?? undefined}
+        initialTypeId={addFor}
       />
+      <EditTypeSheet type={types.find((t) => t.id === editType) ?? null} measurements={all} onClose={() => setEditType(null)} />
       <DeleteMeasurementSheet target={toDelete} onClose={() => setToDelete(null)} onDeleted={() => setBinPlay((n) => n + 1)} />
       <NewTypeSheet open={newType} onClose={() => setNewType(false)} count={allTypes.length} />
       <HiddenTypesSheet open={restoring} hidden={hidden} onClose={() => setRestoring(false)} />

@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo } from 'react';
 import { getDb } from './schema';
-import type { Exercise, Template, Workout } from './types';
+import type { Exercise, MeasurementType, Template, Workout } from './types';
 import { withProfileDefaults } from './repo';
 import { requireUserId } from './session';
 
@@ -50,8 +50,16 @@ export function useTemplate(id: string | undefined) {
   return useLiveQuery(() => (id ? getDb().templates.get(id) : undefined), [id]);
 }
 
+/** Meettypes met de eigen namen uit het profiel (19/12: ook standaardmetingen kun je hernoemen). */
 export function useMeasurementTypes() {
-  return useLiveQuery(async () => (await getDb().measurementTypes.toArray()).filter((t) => !t.deletedAt).sort((a, b) => a.sortOrder - b.sortOrder), []);
+  return useLiveQuery(async () => {
+    const db = getDb();
+    const names = withProfileDefaults(await db.profile.get(requireUserId()), requireUserId()).measurementTypeNames;
+    return (await db.measurementTypes.toArray())
+      .filter((t) => !t.deletedAt)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((t): MeasurementType => ({ ...t, name: names[t.id] ?? t.name }));
+  }, []);
 }
 
 export function useMeasurements() {

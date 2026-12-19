@@ -17,6 +17,8 @@ import { MeasurementForm } from './MeasurementForm';
 import { Delta } from './MeasurePage';
 import { toast } from '@/components/ui/Toast';
 import { useFlashIds } from '@/components/ui/flair';
+import { PencilButton } from '@/components/ui/HandIcons';
+import { EditTypeSheet } from './EditTypeSheet';
 
 export default function MeasureTypePage() {
   const { typeId } = useParams();
@@ -27,6 +29,7 @@ export default function MeasureTypePage() {
   const [period, setPeriod] = useState<MeasurePeriod>('6m');
   const [editing, setEditing] = useState<Measurement | null>(null);
   const [adding, setAdding] = useState(false);
+  const [renaming, setRenaming] = useState(false);
   const now = useMemo(() => new Date(), []);
 
   const type = types?.find((t) => t.id === typeId);
@@ -42,6 +45,7 @@ export default function MeasureTypePage() {
       <PageHeader
         title={type.name}
         back="/measure"
+        titleActions={<PencilButton label="Naam en waarden aanpassen" on={renaming} onClick={() => setRenaming(true)} playKey={0} />}
         actions={
           <Button size="sm" variant="primary" icon={<Plus size={16} />} onClick={() => setAdding(true)}>
             Toevoegen
@@ -106,6 +110,7 @@ export default function MeasureTypePage() {
         </Card>
       </div>
       <MeasurementForm open={adding || !!editing} onClose={() => (setAdding(false), setEditing(null))} types={types} initialTypeId={type.id} measurement={editing ?? undefined} />
+      <EditTypeSheet type={renaming ? type : null} measurements={all} onClose={() => setRenaming(false)} />
       {dialog}
     </div>
   );
