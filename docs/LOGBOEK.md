@@ -158,4 +158,4 @@ Wijzigingen per versie/datum zoals ze in §2 van HANDOVER.md stonden.
 ## 19/12/2026: Metingen: naam en alle waarden aanpassen
 - Bjorns vraag: met het potloodje kon je alleen de laatste waarde aanpassen. Nu: potloodje → tik op een kaart → venster met **Naam** en **alle waarden** (nieuwste eerst, elk tikbaar om te bewerken) + Toevoegen (`EditTypeSheet`). Op de detailpagina staat het potloodje naast de titel.
 - Hernoemen: eigen meting = de naam zelf; standaardmeting (gedeelde rij) = eigen naam in `profiles.measurement_type_names` (migratie 20261219000100, eerst uitvoeren, dan pushen). `useMeasurementTypes` toont de eigen naam overal.
-- Eerst als live voorbeeld (artifact, nepgegevens) door Bjorn bekeken. Getest: typecheck, lint (0 fouten), 73 tests (nieuw: RLS-test migratie), build. Niet op een echte iPhone.
+- Eerst als live voorbeeld (artifact, nepgegevens) door Bjorn bekeken. Getest: typecheck, lint (0 fouten), 73 tests (nieuw: RLS-test migratie), build. Daarna live gezet (migratie + push); Bjorn paste namen en waarden aan in de app: werkt.
