@@ -159,3 +159,8 @@ Wijzigingen per versie/datum zoals ze in §2 van HANDOVER.md stonden.
 - Bjorns vraag: met het potloodje kon je alleen de laatste waarde aanpassen. Nu: potloodje → tik op een kaart → venster met **Naam** en **alle waarden** (nieuwste eerst, elk tikbaar om te bewerken) + Toevoegen (`EditTypeSheet`). Op de detailpagina staat het potloodje naast de titel.
 - Hernoemen: eigen meting = de naam zelf; standaardmeting (gedeelde rij) = eigen naam in `profiles.measurement_type_names` (migratie 20261219000100, eerst uitvoeren, dan pushen). `useMeasurementTypes` toont de eigen naam overal.
 - Eerst als live voorbeeld (artifact, nepgegevens) door Bjorn bekeken. Getest: typecheck, lint (0 fouten), 73 tests (nieuw: RLS-test migratie), build. Daarna live gezet (migratie + push); Bjorn paste namen en waarden aan in de app: werkt.
+
+## 20/12/2026: opstartscherm zonder slogan, nog 1x per dag
+- Bjorns vraag (alle 4 de apps): het tekstje onder de naam op het opstartscherm is weg (`.sp-tag` en zijn CSS opgeruimd; naam en laadlijntje blijven), en het opstartscherm verschijnt nog maar **1x per dag**: de eerste opening van de dag (dag = 5u tot 5u, sleutel `mo-splash-athanor` = jaar-maand-dag) toont het volledig, daarna haalt het script na `#splash` het meteen weg en opent de app direct. Vervangt de regel van 5/12 (3x per dag volledig, anders kort); de korte versie (`.kort`) is opgeruimd. `?seizoen=...` toont het altijd. Eerst als live voorbeeld (artifact) door Bjorn bekeken.
+- `splashWait` in `src/main.tsx` kijkt niet meer naar `.kort`.
+- Getest: typecheck, lint (0 fouten, 15 bekende waarschuwingen), 72 van 73 tests (de migratietest met `git show` kon niet in de kopie zonder git; niets aan veranderd), opstartscherm 1x/2x openen in Chromium. Niet op een echte iPhone.
