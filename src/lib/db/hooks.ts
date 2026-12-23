@@ -30,6 +30,12 @@ export function useExercisePrefs() {
   return useLiveQuery(() => getDb().exercisePrefs.toArray(), []);
 }
 
+/** Eigen keuze voor automatisch zwaarder per oefening. */
+export function useAutoById(): Map<string, boolean | null> | undefined {
+  const prefs = useExercisePrefs();
+  return useMemo(() => (prefs ? new Map(prefs.map((p) => [p.exerciseId, p.autoProgress ?? null])) : undefined), [prefs]);
+}
+
 /** Alle niet-verwijderde workouts, nieuwste eerst. */
 export function useWorkouts(): Workout[] | undefined {
   return useLiveQuery(

@@ -882,3 +882,8 @@ alter table public.profiles add column if not exists measurement_type_names json
 alter table public.profiles drop constraint if exists profiles_measurement_type_names_check;
 alter table public.profiles add constraint profiles_measurement_type_names_check
   check (jsonb_typeof(measurement_type_names) = 'object' and pg_column_size(measurement_type_names) <= 8192);
+
+
+-- ════════ 20261223000100_exercise_auto_progress.sql ════════
+-- Automatisch zwaarder aan of uit per oefening. null = de standaard van de app (benen en full body uit, de rest aan).
+alter table public.exercise_prefs add column if not exists auto_progress boolean;

@@ -6,14 +6,16 @@ import { Button, IconButton } from '@/components/ui/Button';
 import { Sheet } from '@/components/ui/Sheet';
 import { EmptyState, Spinner } from '@/components/ui/States';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
-import { useExerciseMap, useLastPerformed, useTemplates } from '@/lib/db/hooks';
+import { useAutoById, useExerciseMap, useLastPerformed, useTemplates, useWorkouts } from '@/lib/db/hooks';
 import { cloneTemplate, deleteTemplate, saveTemplate } from '@/lib/db/repo';
-import type { ExerciseType, SetValues, Template } from '@/lib/db/types';
+import type { ActiveWorkout, ExerciseType, SetValues, Template } from '@/lib/db/types';
 import { formatDate } from '@/domain/dates';
 import { formatSet } from '@/domain/format';
 import { countsWeight, hasValues, MUSCLE_LABELS } from '@/domain/exerciseTypes';
 import { useWorkoutActions } from './WorkoutProvider';
 import { activeFromTemplate, newActiveWorkout } from './logic';
+import { GOOD_DAY, prepareWorkout } from '@/domain/checkin';
+import { TodayCard } from './TodayCard';
 import { toast } from '@/components/ui/Toast';
 
 /** Doel van een template-oefening, bv. ' · 10 reps', ' · 60 kg × 8' of ' · 30:00 · stand 8'. */
@@ -27,6 +29,8 @@ export default function StartWorkoutPage() {
   const templates = useTemplates();
   const exercises = useExerciseMap();
   const last = useLastPerformed();
+  const workouts = useWorkouts();
+  const autoById = useAutoById();
   const { getActive, start, openSheet } = useWorkoutActions();
   const navigate = useNavigate();
   const { confirm, dialog } = useConfirm();
@@ -58,15 +62,21 @@ export default function StartWorkoutPage() {
   };
 
   const startTemplate = async (t: Template) => {
-    if (!exercises) return;
+    if (!exercises || !workouts || !autoById) return;
     setPreview(null);
-    if (await guardActive()) await start(activeFromTemplate(t, exercises, new Date()));
+    const { workout } = prepareWorkout(activeFromTemplate(t, exercises, new Date()), GOOD_DAY, { workouts, exercises, autoById });
+    await startPrepared(workout);
+  };
+
+  const startPrepared = async (w: ActiveWorkout) => {
+    if (await guardActive()) await start(w);
   };
 
   return (
     <div>
       <PageHeader title="Start workout" />
       <div className="space-y-6 px-4 desk:px-0">
+        {templates && exercises && <TodayCard templates={templates} exercises={exercises} onStart={startPrepared} />}
         <section>
           <p className="label mb-2">Snel starten</p>
           <Button variant="primary" size="lg" block icon={<Zap size={18} />} onClick={startEmpty}>

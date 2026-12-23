@@ -41,14 +41,14 @@ export async function deleteExercise(id: string): Promise<void> {
   await saveExercise({ ...ex, deletedAt: nowIso() });
 }
 
-export async function saveExercisePref(exerciseId: string, patch: Partial<Pick<ExercisePref, 'notes' | 'restSec'>>): Promise<void> {
+export async function saveExercisePref(exerciseId: string, patch: Partial<Pick<ExercisePref, 'notes' | 'restSec' | 'autoProgress'>>): Promise<void> {
   const db = getDb();
   const uid = requireUserId();
   await db.transaction('rw', db.exercisePrefs, db.outbox, async () => {
     const cur = (await db.exercisePrefs.toArray()).find((p) => p.exerciseId === exerciseId);
     const pref: ExercisePref = cur
       ? { ...cur, ...patch }
-      : { id: newId(), exerciseId, notes: null, restSec: null, serverUpdatedAt: null, deletedAt: null, ...patch };
+      : { id: newId(), exerciseId, notes: null, restSec: null, autoProgress: null, serverUpdatedAt: null, deletedAt: null, ...patch };
     await db.exercisePrefs.put(pref);
     await enqueue(db, { kind: 'upsert', key: entityKey('exercisePrefs', pref.id), table: 'exercise_prefs', row: M.exercisePrefToRemote(pref, uid) });
   });

@@ -76,6 +76,7 @@ export const remoteExercisePref = z.object({
   exercise_id: z.string().uuid(),
   notes: z.string().nullable(),
   rest_sec: z.number().nullable(),
+  auto_progress: z.boolean().nullable().default(null),
   updated_at: ts,
   deleted_at: ts.nullable(),
 });
@@ -84,6 +85,7 @@ export const exercisePrefFromRemote = (r: z.infer<typeof remoteExercisePref>): E
   exerciseId: r.exercise_id,
   notes: r.notes,
   restSec: r.rest_sec,
+  autoProgress: r.auto_progress,
   serverUpdatedAt: r.updated_at,
   deletedAt: r.deleted_at,
 });
@@ -93,6 +95,7 @@ export const exercisePrefToRemote = (p: ExercisePref, userId: string) => ({
   exercise_id: p.exerciseId,
   notes: p.notes,
   rest_sec: p.restSec,
+  auto_progress: p.autoProgress,
   deleted_at: p.deletedAt,
 });
 

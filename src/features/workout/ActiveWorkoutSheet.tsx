@@ -8,9 +8,13 @@ import { Button, IconButton } from '@/components/ui/Button';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { EmptyState } from '@/components/ui/States';
 import { UndoToast, type UndoInfo } from '@/components/ui/UndoToast';
-import { useExercisePrefs, useProfile, useTemplate, useWorkouts } from '@/lib/db/hooks';
+import { useExerciseMap, useExercisePrefs, useProfile, useTemplate, useWorkouts } from '@/lib/db/hooks';
 import type { ActiveWorkout, Exercise, RestTimerState, WorkoutExercise, WorkoutSet } from '@/lib/db/types';
 import { findPreviousSets } from '@/domain/previous';
+import { autoFor, canProgress, nextTarget, targetText, weightStep } from '@/domain/progression';
+import { checkText } from '@/domain/checkin';
+import { saveExercisePref } from '@/lib/db/repo';
+import type { ExercisePlan } from './EffortRow';
 import { hasValues } from '@/domain/exerciseTypes';
 import { DEFAULT_REST_SEC, pause, resume, startRest, workoutElapsedSec } from '@/domain/timer';
 import { formatClock } from '@/domain/format';
@@ -62,6 +66,7 @@ export function ActiveWorkoutSheet() {
   const { active, sheetOpen, closeSheet, update, discard } = useActiveWorkout();
   const workouts = useWorkouts();
   const prefs = useExercisePrefs();
+  const exerciseMap = useExerciseMap();
   const profile = useProfile();
   const template = useTemplate(active?.templateId ?? undefined);
   const { confirm, dialog } = useConfirm();
@@ -102,6 +107,23 @@ export function ActiveWorkoutSheet() {
     for (const we of a.exercises) m.set(we.id, findPreviousSets(workouts, we, a.startedAt));
     return m;
   }, [structureKey, workouts]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Per oefening: wordt ze vanzelf zwaarder, en met welke stap?
+  const plans = useMemo(() => {
+    const m = new Map<string, ExercisePlan>();
+    const a = activeRef.current;
+    if (!a || !workouts || !exerciseMap) return m;
+    for (const we of a.exercises) {
+      const ex = we.exerciseId ? exerciseMap.get(we.exerciseId) : undefined;
+      if (!ex || !canProgress(we.exerciseType)) continue;
+      const auto = autoFor(ex, prefs?.find((p) => p.exerciseId === ex.id)?.autoProgress);
+      const step = weightStep(workouts, ex);
+      const normalDay = !a.day || a.day.check === 'goed';
+      const target = auto && normalDay ? nextTarget(we.exerciseType, previousByWe.get(we.id) ?? EMPTY, step, auto) : null;
+      m.set(we.id, { auto, step, goal: target && target.kind !== 'same' ? `Doel ${targetText(target)}. ${target.reason}` : null });
+    }
+    return m;
+  }, [structureKey, previousByWe, workouts, exerciseMap, prefs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const supersetLabels = useMemo(() => {
     const m = new Map<string, string>();
@@ -254,6 +276,7 @@ export function ActiveWorkoutSheet() {
               {formatLongDate(active.startedAt)}
               {active.pausedAt && <span className="ml-2 text-warn">· gepauzeerd</span>}
             </p>
+            {active.day && checkText(active.day) && <p className="mt-1 text-sm">{checkText(active.day)}</p>}
             {active.exercises.length > 0 && (
               <p className="mt-1 text-xs text-faint">Tip: veeg een set naar links om ze te verwijderen · sleep ⋮⋮ om een oefening te verplaatsen.</p>
             )}
@@ -272,6 +295,7 @@ export function ActiveWorkoutSheet() {
                       previous={previousByWe.get(we.id) ?? EMPTY}
                       rest={active.rest && active.rest.workoutExerciseId === we.id ? active.rest : null}
                       supersetLabel={supersetLabels.get(we.id) ?? null}
+                      plan={plans.get(we.id) ?? null}
                       actions={actions}
                     />
                   ))}
@@ -324,6 +348,8 @@ export function ActiveWorkoutSheet() {
         we={menuFor}
         isLast={!!menuFor && active.exercises.at(-1)?.id === menuFor.id}
         isFirst={!!menuFor && active.exercises[0]?.id === menuFor.id}
+        auto={menuFor ? (plans.get(menuFor.id)?.auto ?? null) : null}
+        onAuto={(on) => menuFor?.exerciseId && void saveExercisePref(menuFor.exerciseId, { autoProgress: on })}
         defaultRest={menuFor ? restSecFor(menuFor) : DEFAULT_REST_SEC}
         onClose={() => setMenuFor(null)}
         onMove={(dir) => menuFor && update((w) => L.moveExercise(w, menuFor.id, dir))}

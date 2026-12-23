@@ -2,6 +2,8 @@
 // Workouts en templates zijn "documenten" met geneste oefeningen en sets; in Supabase zijn
 // ze genormaliseerd over meerdere tabellen (zie lib/sync/mappers.ts).
 
+import type { DayState } from '@/domain/checkin';
+
 export const MUSCLES = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'legs', 'glutes', 'core', 'calves', 'full_body'] as const;
 export type Muscle = (typeof MUSCLES)[number];
 
@@ -49,6 +51,8 @@ export interface ExercisePref extends SyncMeta {
   exerciseId: string;
   notes: string | null;
   restSec: number | null;
+  /** Automatisch zwaarder: null = de standaard van de app (zie domain/progression). */
+  autoProgress: boolean | null;
 }
 
 export interface SetValues {
@@ -204,6 +208,8 @@ export interface ActiveWorkout {
   rest: RestTimerState | null;
   /** Wordt gezet zodra Finish start; voorkomt dubbel afronden. */
   finishing: boolean;
+  /** Hoe je je vandaag voelt (uit Ordo). Alleen op dit toestel, gaat niet mee naar de geschiedenis. */
+  day?: DayState;
 }
 
 export interface RestTimerState {

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { SwipeToDelete } from '@/components/SwipeToDelete';
 import { SetRow, setRowGrid } from './SetRow';
 import { RestBar } from './RestTimer';
+import { EffortRow, type ExercisePlan } from './EffortRow';
 
 /** Handlers krijgen het id van de oefening mee, zodat ze stabiel blijven (geen nieuwe functie per render). */
 export interface ExerciseActions {
@@ -25,6 +26,8 @@ interface Props {
   /** Enkel gezet als de lopende rust bij deze oefening hoort. */
   rest: RestTimerState | null;
   supersetLabel: string | null;
+  /** Voor het doel van de volgende keer; null als de oefening niet meer bestaat. */
+  plan: ExercisePlan | null;
   actions: ExerciseActions;
   /** Greep om de oefening te verslepen. */
   handle?: ReactNode;
@@ -35,7 +38,7 @@ interface Props {
  * Eén oefening met haar sets. Gememoïseerd: bij typen in een set tekent enkel déze oefening opnieuw.
  */
 export const ExerciseBlock = memo(
-  function ExerciseBlock({ we, previous, rest, supersetLabel, actions, handle, dragging }: Props) {
+  function ExerciseBlock({ we, previous, rest, supersetLabel, plan, actions, handle, dragging }: Props) {
     const [setMenu, setSetMenu] = useState<WorkoutSet | null>(null);
     const cols = columnsFor(we.exerciseType);
     let normal = 0;
@@ -54,6 +57,7 @@ export const ExerciseBlock = memo(
               </p>
             )}
             <h3 className="truncate text-[17px] font-semibold">{we.exerciseName}</h3>
+            {plan?.goal && <p className="mt-0.5 text-[13px] tabular-nums text-muted">{plan.goal}</p>}
             {we.note && <p className="mt-0.5 text-xs text-muted">{we.note}</p>}
           </div>
           <button
@@ -104,6 +108,8 @@ export const ExerciseBlock = memo(
           })}
         </div>
 
+        {plan && <EffortRow type={we.exerciseType} sets={we.sets} plan={plan} onRpe={(setId, rpe) => actions.onSetChange(we.id, setId, { rpe })} />}
+
         {/* Kernactie tijdens het trainen: volle duimhoogte (44px) en duidelijk zichtbaar */}
         <Button block variant="ghost" className="mt-2 font-medium text-muted hover:text-text" icon={<Plus size={18} />} onClick={() => actions.onAddSet(we.id)}>
           Set toevoegen
@@ -125,6 +131,7 @@ export const ExerciseBlock = memo(
     a.previous === b.previous &&
     a.rest === b.rest &&
     a.supersetLabel === b.supersetLabel &&
+    a.plan === b.plan &&
     a.actions === b.actions &&
     a.dragging === b.dragging,
 );
